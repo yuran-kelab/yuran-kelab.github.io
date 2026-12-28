@@ -1,0 +1,38 @@
+# Progress Tracker
+
+## Current Phase
+
+- Dilancarkan, menunggu tetapan admin
+
+## Current Goal
+
+- Uji satu bayaran sebenar
+
+## Features
+
+| Spec | Status | Depth |
+| --- | --- | --- |
+| F-01 · Kad yuran dan hantar bayaran | Built | GA |
+| F-02 · Log masuk dan pengesahan bayaran | Built | GA |
+| F-03 · Senarai guru dan tetapan | Built | GA |
+
+## Open Questions
+
+- Nama penuh kelab dan kadar bulanan: admin isi di Tetapan
+
+## Open Assumptions
+
+- F-01 D-3: had hantaran harian
+- F-02 D-2: bayaran disahkan boleh ditolak semula
+- F-03 D-1: bulan sebelum kutipan bermula tidak dikenakan yuran
+
+## Architecture Decisions
+
+- GitHub Pages dan Apps Script dipilih kerana sama seperti eTuntutan dan memenuhi keperluan Google Sheet
+- Supabase ditolak kerana pemilik mahu Google Sheet
+- Laman terus dalam Apps Script ditolak kerana kurang sesuai dengan aliran GitHub
+
+## Session Notes
+
+- 2026-12-28: Pemilik meluluskan reka bentuk penuh dalam satu mesej dan membenarkan pembinaan terus.
+- 2026-12-28: Pelayan dipasang dalam akaun DELIMa admin. Akaun ini diurus oleh KPM, jadi rancang pemindahan jika pemilik bertukar.

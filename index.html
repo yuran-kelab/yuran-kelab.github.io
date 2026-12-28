@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <title>Kad yuran kelab</title>
+  <script type="module" src="src/guru.js"></script>
+</head>
+<body>
+  <header class="atas">
+    <p id="kelab" class="nama-kelab">Kelab Guru dan Staf</p>
+    <button id="tukar" type="button" class="pautan" hidden>Tukar nama</button>
+  </header>
+  <main>
+    <p id="status" class="mesej" role="status">Memuatkan senarai nama…</p>
+    <button id="cuba" type="button" hidden>Cuba lagi</button>
+
+    <section id="pilih" class="sempit" hidden>
+      <h1>Pilih nama anda</h1>
+      <label for="cari">Cari nama</label>
+      <input id="cari" type="search" autocomplete="off">
+      <ul id="nama" class="senarai-nama"></ul>
+    </section>
+
+    <div id="kad" hidden>
+      <form id="borang" class="dua-lajur" novalidate>
+        <section class="kad" aria-labelledby="tajuk-kad">
+          <div class="kad-kepala">
+            <h1 id="tajuk-kad">Kad yuran</h1>
+            <label class="tahun">Tahun <select id="tahun"></select></label>
+          </div>
+          <p class="garis-borang"><span>Nama</span> <strong id="nama-guru"></strong></p>
+          <p class="garis-borang"><span>Kadar</span> <strong id="kadar"></strong></p>
+          <fieldset>
+            <legend>Tanda bulan yang hendak dibayar</legend>
+            <div id="bulan" class="petak"></div>
+          </fieldset>
+          <button id="setahun" type="button" class="kedua">Setahun penuh</button>
+        </section>
+
+        <section class="bayar" aria-labelledby="tajuk-bayar">
+          <h2 id="tajuk-bayar">Bayar</h2>
+          <p class="jumlah"><span id="ringkasan">Belum ada bulan ditanda</span> <strong id="jumlah">RM0.00</strong></p>
+          <div id="akaun-bank"></div>
+          <div id="qr"></div>
+          <label for="dibayar">Jumlah yang telah dibayar (RM)</label>
+          <input id="dibayar" type="number" inputmode="decimal" min="0.01" step="0.01">
+          <label for="fail">Resit bank</label>
+          <input id="fail" type="file" accept="image/jpeg,image/png,application/pdf" aria-describedby="nota-fail">
+          <p id="nota-fail" class="nota">JPG, PNG atau PDF, sehingga 5 MB. Resit hanya boleh dibuka oleh admin dan digunakan untuk mengesahkan bayaran ini.</p>
+          <button id="hantar" type="submit">Hantar resit</button>
+          <p id="mesej-hantar" class="mesej" role="status"></p>
+        </section>
+      </form>
+
+      <section class="sejarah" aria-labelledby="tajuk-sejarah">
+        <h2 id="tajuk-sejarah">Sejarah bayaran</h2>
+        <div id="sejarah"></div>
+      </section>
+    </div>
+  </main>
+  <footer><a href="admin.html">Log masuk admin</a></footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Rakaman, resit dan data peribadi tidak boleh masuk repo awam
+*.m4a
+*.mp3
+*.csv
+*.xlsx
+.clasp.json
+.clasprc.json
+.env
+.claude/
+node_modules/
