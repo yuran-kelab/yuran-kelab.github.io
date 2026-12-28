@@ -6,16 +6,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#4F0E14">
+  <link rel="icon" href="assets/lencana.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="assets/style.css?v=2">
   <title>Admin yuran kelab</title>
-  <script type="module" src="src/admin.js"></script>
+  <script type="module" src="src/admin.js?v=2"></script>
 </head>
 <body>
   <header class="atas">
-    <p id="kelab" class="nama-kelab">Yuran Kelab</p>
+    <div class="jenama">
+      <img src="assets/lencana.png" alt="" width="48" height="48">
+      <div>
+        <p id="kelab" class="nama-kelab">Yuran Kelab</p>
+        <p class="nama-sekolah">SMK Raja Permaisuri Bainun</p>
+      </div>
+    </div>
     <nav id="nav" aria-label="Bahagian admin" hidden>
       <a href="#menunggu">Menunggu <span id="bil"></span></a>
       <a href="#senarai">Guru dan AKP</a>
@@ -24,7 +31,8 @@
     <button id="keluar" type="button" class="pautan" hidden>Log keluar</button>
   </header>
   <main>
-    <section id="masuk" class="sempit">
+    <section id="masuk" class="sempit panel">
+      <img src="assets/lencana.png" alt="Lencana SMK Raja Permaisuri Bainun" width="96" height="96">
       <h1>Log masuk admin</h1>
       <form id="borang-masuk">
         <label for="emel">Emel</label>
@@ -55,7 +63,7 @@
           <h1 id="t-senarai">Guru dan AKP</h1>
           <label class="tahun">Tahun <select id="tahun"></select></label>
         </div>
-        <p id="kutipan" class="kutipan"></p>
+        <div id="kutipan" class="kutipan"></div>
         <div class="tapis">
           <div><label for="cari">Cari nama</label><input id="cari" type="search" autocomplete="off"></div>
           <label class="semak"><input id="belum" type="checkbox"> Belum lunas sahaja</label>
@@ -66,7 +74,7 @@
       <section id="tetapan" aria-labelledby="t-tetapan" hidden>
         <h1 id="t-tetapan">Tetapan</h1>
         <div class="dua-lajur">
-          <form id="borang-tetapan">
+          <form id="borang-tetapan" class="panel">
             <h2>Yuran dan akaun</h2>
             <label for="s-kelab">Nama kelab</label><input id="s-kelab" required maxlength="120">
             <label for="s-yuran_guru">Yuran setahun guru (RM)</label><input id="s-yuran_guru" type="number" inputmode="decimal" min="1" step="0.01" required>
@@ -82,7 +90,7 @@
             <button type="submit">Simpan tetapan</button>
             <p class="mesej" role="status"></p>
           </form>
-          <form id="borang-guru">
+          <form id="borang-guru" class="panel">
             <h2>Tambah guru dan AKP</h2>
             <label for="g-kumpulan">Kumpulan</label>
             <select id="g-kumpulan"><option value="guru">Guru</option><option value="akp">AKP</option></select>

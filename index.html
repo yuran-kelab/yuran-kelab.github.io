@@ -6,58 +6,78 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#4F0E14">
+  <link rel="icon" href="assets/lencana.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="assets/style.css?v=2">
   <title>Kad yuran kelab</title>
-  <script type="module" src="src/guru.js"></script>
+  <script type="module" src="src/guru.js?v=2"></script>
 </head>
 <body>
   <header class="atas">
-    <p id="kelab" class="nama-kelab">Kelab Guru dan Staf</p>
+    <div class="jenama">
+      <img src="assets/lencana.png" alt="" width="48" height="48">
+      <div>
+        <p id="kelab" class="nama-kelab">Kelab Guru dan Staf</p>
+        <p class="nama-sekolah">SMK Raja Permaisuri Bainun</p>
+      </div>
+    </div>
     <button id="tukar" type="button" class="pautan" hidden>Tukar nama</button>
   </header>
   <main>
-    <p id="status" class="mesej" role="status">Memuatkan senarai nama…</p>
-    <button id="cuba" type="button" hidden>Cuba lagi</button>
-
-    <section id="pilih" class="sempit" hidden>
-      <h1>Pilih nama anda</h1>
-      <label for="cari">Cari nama</label>
-      <input id="cari" type="search" autocomplete="off">
+    <section id="pilih" class="penuh" hidden>
+      <div class="wira">
+        <img src="assets/sekolah.webp" alt="" width="1600" height="420" fetchpriority="high">
+        <div>
+          <h1>Yuran kelab <span>guru dan AKP</span></h1>
+          <p>Cari nama anda untuk semak baki, bayar dan hantar resit.</p>
+          <label for="cari">Cari nama</label>
+          <input id="cari" type="search" autocomplete="off" disabled>
+        </div>
+      </div>
       <ul id="nama" class="senarai-nama"></ul>
     </section>
+    <p id="status" class="mesej" role="status">Memuatkan senarai nama…</p>
+    <button id="cuba" type="button" hidden>Cuba lagi</button>
 
     <div id="kad" hidden>
       <form id="borang" class="dua-lajur" novalidate>
         <section class="kad" aria-labelledby="tajuk-kad">
-          <div class="kad-kepala">
-            <h1 id="tajuk-kad">Kad yuran</h1>
-            <label class="tahun">Tahun <select id="tahun"></select></label>
+          <div class="kad-atas">
+            <div class="kad-kepala">
+              <h1 id="tajuk-kad">Kad yuran</h1>
+              <label class="tahun"><span class="sr">Tahun</span> <select id="tahun"></select></label>
+            </div>
+            <p id="nama-guru" class="nama-besar"></p>
+            <p class="butir"><span id="kumpulan"></span>, yuran setahun <strong id="yuran"></strong></p>
           </div>
-          <p class="garis-borang"><span>Nama</span> <strong id="nama-guru"></strong></p>
-          <p class="garis-borang"><span>Kumpulan</span> <strong id="kumpulan"></strong></p>
-          <p class="garis-borang"><span>Yuran setahun</span> <strong id="yuran"></strong></p>
+          <div class="kad-badan">
           <div class="baki">
-            <p><span id="label-baki">Baki perlu dibayar</span> <strong id="baki"></strong></p>
+            <p>Baki perlu dibayar <strong id="baki"></strong></p>
             <p id="lunas" class="cop besar" hidden>Lunas</p>
           </div>
+          <progress id="kemajuan" aria-labelledby="nota-kemajuan"></progress>
+          <p id="nota-kemajuan" class="nota"></p>
           <h2>Rekod bayaran</h2>
           <div id="rekod"></div>
+          </div>
         </section>
 
-        <section class="bayar" aria-labelledby="tajuk-bayar">
+        <section class="bayar panel" aria-labelledby="tajuk-bayar">
           <h2 id="tajuk-bayar">Buat bayaran</h2>
           <p id="tiada-baki" class="kosong" hidden></p>
           <div id="medan-bayar">
-          <label for="dibayar">Jumlah bayaran (RM)</label>
+          <h3>1. Pilih jumlah</h3>
           <div id="pilihan" class="pilihan" role="group" aria-label="Pilihan jumlah"></div>
+          <label for="dibayar">Atau taip jumlah lain (RM)</label>
           <input id="dibayar" type="number" inputmode="decimal" min="0.01" step="0.01" aria-describedby="nota-jumlah">
           <p id="nota-jumlah" class="nota"></p>
+          <h3>2. Bayar melalui bank</h3>
           <div id="akaun-bank"></div>
           <div id="qr"></div>
-          <label for="fail">Resit bank</label>
+          <h3>3. Hantar resit</h3>
+          <label for="fail">Gambar atau PDF resit bank</label>
           <input id="fail" type="file" accept="image/jpeg,image/png,application/pdf" aria-describedby="nota-fail">
           <p id="nota-fail" class="nota">JPG, PNG atau PDF, sehingga 5 MB. Resit hanya boleh dibuka oleh admin dan digunakan untuk mengesahkan bayaran ini.</p>
           <button id="hantar" type="submit">Hantar resit</button>

@@ -14,6 +14,7 @@ Kemas kini: 2026-12-29
 - Pelayan sebenar diuji tanpa sesi Google: senarai nama, kad, dan penolakan akses admin
 - Bayaran ujian RM1 pada laman sebenar: resit, emel, pengesahan, cop dan pembatalan
 - Admin menetapkan kata laluan, akaun bank dan QR. Kutipan bermula 2027
+- Rupa baharu mengikut identiti sekolah (1.2.0)
 
 ## Belum
 

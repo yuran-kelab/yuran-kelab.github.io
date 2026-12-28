@@ -2,33 +2,38 @@
 
 ## Theme
 
-Cerah sahaja, kerana identitinya ialah kad kertas dan dakwat cop.
+Cerah sahaja. Warna diambil daripada lencana dan laman rasmi SMK Raja Permaisuri Bainun.
 
 ## Colors
 
 | Role | CSS Variable | Value |
 | --- | --- | --- |
-| Background | `--color-bg` | `#F4F6F1` |
-| Cards and panels | `--color-surface` | `#DDE8D5` |
-| Text | `--color-text` | `#17261E` |
-| Secondary text | `--color-text-soft` | `#43594C` |
-| Accent (buttons, links) | `--color-accent` | `#1F4D3A` |
-| Borders | `--color-border` | `#7F9A88` |
-| Cop dan ralat | `--color-stamp` | `#B3261E` |
+| Background | `--color-bg` | `#F3F1F1` |
+| Cards and panels | `--color-surface` | `#FFFFFF` |
+| Text | `--color-text` | `#241416` |
+| Secondary text | `--color-text-soft` | `#5F5052` |
+| Maroon (butang, pautan, kad) | `--color-accent` | `#721820` |
+| Maroon gelap (kepala halaman) | `--color-accent-dark` | `#4F0E14` |
+| Kuning (pilihan aktif, nombor akaun, tajuk) | `--color-gold` | `#FCD116` |
+| Kuning lembut (hover, menunggu) | `--color-gold-soft` | `#FFF3BF` |
+| Borders | `--color-border` | `#D3C8C9` |
+| Sempadan medan | `--color-field` | `#857477` |
+| Cop, fokus | `--color-stamp` | `#14639A` |
+| Ralat, tolak | `--color-error` | `#B8141F` |
 
 ## Typography
 
 | Role | Font | Variable |
 | --- | --- | --- |
 | Body | Public Sans | `--font-body` |
-| Headings | Archivo Narrow | `--font-heading` |
+| Headings | Anton | `--font-heading` |
 
 ### Type Scale
 
 | Style | Font | Size / Line height | Weight | Use |
 | --- | --- | --- | --- | --- |
-| Heading 1 | Archivo Narrow | 30 / 34 | 700 | Tajuk halaman |
-| Heading 2 | Archivo Narrow | 22 / 26 | 700 | Tajuk bahagian |
+| Heading 1 | Anton | 32 / 37 (tajuk utama 40 hingga 64) | 400 | Tajuk halaman |
+| Heading 2 | Anton | 24 / 29 | 400 | Tajuk bahagian |
 | Body | Public Sans | 16 / 24 | 400 | Teks |
 | Small | Public Sans | 14 / 20 | 400 | Keterangan |
 
@@ -40,19 +45,21 @@ Base unit: 4px. Scale: 4 · 8 · 12 · 16 · 24 · 32 · 48.
 
 | Used on | Value |
 | --- | --- |
-| Butang, input, cop | 3px |
-| Kad dan dialog | 6px |
+| Cop | 4px |
+| Butang, input | 6px |
+| Panel dan dialog | 10px |
+| Kad yuran, jumlah kutipan | 12px |
 
 ## Shadows
 
-Tiada. Dialog dipisahkan oleh latar yang digelapkan.
+Kad yuran sahaja, kerana kad ialah tumpuan halaman guru.
 
 ## Component States
 
 | Component | Default | Hover | Focus | Disabled | Error |
 | --- | --- | --- | --- | --- | --- |
 | Butang utama | Latar accent, teks putih | Lebih gelap | Garis 3px | Kelabu, `not-allowed` | Mesej di bawah borang |
-| Pilihan jumlah | Garis sempadan | Latar hijau muda | Garis fokus 3px | Tidak dipaparkan jika tiada baki | Mesej di bawah borang |
+| Pilihan jumlah | Garis maroon, dipilih: latar kuning | Kuning lembut | Garis fokus 3px | Tidak dipaparkan jika tiada baki | Mesej di bawah borang |
 
 ## Component Library
 
@@ -70,7 +77,7 @@ Tiada ikon. Butang menggunakan teks.
 
 ## Motion
 
-Hanya perubahan warna semasa hover.
+Perubahan warna semasa hover, dan cop dihentak sekali apabila kad dibuka. Dimatikan oleh `prefers-reduced-motion`.
 
 ## Design System Page
 

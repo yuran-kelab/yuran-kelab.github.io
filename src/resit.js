@@ -12,7 +12,9 @@ function balut(x, teks, lebar) {
 
 // Resit ringkas sebagai PNG supaya mudah disimpan dan dikongsi dari telefon
 export async function muatTurunResit(b, nama, kelab) {
-  await document.fonts.ready;
+  const lencana = new Image(150, 150);
+  lencana.src = 'assets/lencana.png';
+  await Promise.all([document.fonts.ready, lencana.decode()]);
   const c = document.createElement('canvas');
   c.width = 1000;
   const x = c.getContext('2d');
@@ -22,36 +24,41 @@ export async function muatTurunResit(b, nama, kelab) {
     ['Nama', nama], ['Bayaran', `Yuran kelab ${b.tahun}`], ['Jumlah', rm(b.dibayar)],
     ['Dihantar', tarikh(b.masa)], ['Disahkan', tarikh(b.disemak)],
   ].map(([l, v]) => [l, balut(x, v, 600)]);
-  const tajuk = (x.font = '700 48px "Archivo Narrow", sans-serif', balut(x, kelab, 860));
-  c.height = 330 + tajuk.length * 56 + isi.reduce((n, [, v]) => n + v.length * 42 + 34, 0);
-  x.fillStyle = '#DDE8D5';
+  const tajuk = (x.font = '48px "Anton", sans-serif', balut(x, kelab, 660));
+  const atas = 130 + tajuk.length * 60;
+  c.height = atas + 230 + isi.reduce((n, [, v]) => n + v.length * 42 + 34, 0);
+  x.fillStyle = '#FFFFFF';
   x.fillRect(0, 0, c.width, c.height);
-  x.strokeStyle = x.fillStyle = '#1F4D3A';
-  x.lineWidth = 3;
-  x.strokeRect(30, 30, c.width - 60, c.height - 60);
-  x.font = '700 48px "Archivo Narrow", sans-serif';
-  let y = 110;
-  for (const t of tajuk) { x.fillText(t, 70, y); y += 56; }
+  x.fillStyle = '#721820';
+  x.fillRect(0, 0, c.width, atas);
+  ['#FCD116', '#FFFFFF', '#1C8BCB'].forEach((w, i) => { x.fillStyle = w; x.fillRect(0, atas + i * 6, c.width, 6); });
+  x.drawImage(lencana, 70, (atas - 150) / 2, 150, 150);
+  x.fillStyle = '#FFFFFF';
+  x.font = '48px "Anton", sans-serif';
+  let y = 90;
+  for (const t of tajuk) { x.fillText(t, 250, y); y += 60; }
   x.font = badan;
-  x.fillText(`Resit yuran ${b.no_resit}`, 70, y);
-  y += 40;
+  x.fillStyle = '#FCD116';
+  x.fillText(`Resit yuran ${b.no_resit}`, 250, y - 4);
+  y = atas + 40;
+  x.strokeStyle = '#D3C8C9';
   x.lineWidth = 1;
   for (const [label, nilai] of isi) {
-    x.beginPath(); x.moveTo(70, y); x.lineTo(930, y); x.stroke();
     y += 44;
-    x.fillStyle = '#43594C';
+    x.fillStyle = '#5F5052';
     x.fillText(label, 70, y);
-    x.fillStyle = '#17261E';
+    x.fillStyle = '#241416';
     for (const t of nilai) { x.fillText(t, 290, y); y += 42; }
-    y -= 10;
+    x.beginPath(); x.moveTo(70, y - 18); x.lineTo(930, y - 18); x.stroke();
+    y -= 8;
   }
   x.save();
   x.translate(780, c.height - 105);
   x.rotate(-0.08);
-  x.strokeStyle = x.fillStyle = '#B3261E';
+  x.strokeStyle = x.fillStyle = '#14639A';
   x.lineWidth = 5;
   x.strokeRect(-135, -38, 270, 76);
-  x.font = '700 44px "Archivo Narrow", sans-serif';
+  x.font = '42px "Anton", sans-serif';
   x.textAlign = 'center';
   x.fillText('DISAHKAN', 0, 16);
   x.restore();

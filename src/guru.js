@@ -5,6 +5,7 @@ import { $, KUMPULAN, STATUS, h, kerja, mesej, muatTurun, rm, sediaFail, tarikh,
 let info, kad, idHantar, permintaan = 0;
 
 async function mula() {
+  $('#pilih').hidden = !!localStorage.getItem('guru'); // papar tajuk segera, senarai menyusul
   $('#cuba').hidden = true;
   mesej($('#status'), 'Memuatkan senarai nama…');
   try {
@@ -27,6 +28,7 @@ function paparPilih() {
   $('#kad').hidden = $('#tukar').hidden = true;
   $('#pilih').hidden = false;
   $('#cari').value = '';
+  $('#cari').disabled = false;
   mesej($('#status'), '');
   tapisNama();
 }
@@ -65,6 +67,9 @@ function paparKad(guru, k) {
   $('#kumpulan').textContent = KUMPULAN[k.kumpulan];
   $('#yuran').textContent = rm(k.yuran);
   $('#baki').textContent = rm(k.yuran - k.disahkan);
+  $('#kemajuan').max = k.yuran;
+  $('#kemajuan').value = k.disahkan;
+  $('#nota-kemajuan').textContent = `${rm(k.disahkan)} sudah disahkan${k.menunggu ? `, ${rm(k.menunggu)} menunggu pengesahan` : ''}.`;
   $('#lunas').hidden = k.disahkan < k.yuran;
   $('#rekod').replaceChildren(k.bayaran.length
     ? h('ul', { class: 'rekod' }, k.bayaran.map(b => h('li', {},

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 (2026-12-29)
+
+- Rupa baharu mengikut laman rasmi sekolah: maroon, kuning, lencana dan jalur kuning putih biru
+- Halaman pilih nama dengan tajuk besar dan gambar bangunan sekolah
+- Bar kemajuan bayaran pada kad guru dan senarai admin
+- Borang bayaran disusun dalam tiga langkah
+- Resit PNG dengan lencana sekolah
+
 ## 1.1.0 (2026-12-28)
 
 - Yuran bulanan diganti dengan yuran tahunan: Guru RM200, AKP RM180, boleh diubah di Tetapan

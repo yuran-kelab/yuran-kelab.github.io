@@ -5,20 +5,21 @@
 | Reference | Take | Don't take |
 | --- | --- | --- |
 | Kad yuran kertas | Garis borang, ruang baki, cop bersudut | Kesan kertas koyak, kotoran atau tekstur palsu |
+| https://www.smkrpb.edu.my/ | Maroon dan kuning, lencana, jalur kuning putih biru, tajuk padat dan tebal, gambar bangunan | Slaid pengumuman, poster, gambar guru |
 
 ## Mood
 
-Kemas, biasa dilihat, terus terang.
+Megah seperti laman sekolah, tetapi terus terang semasa membayar.
 
 ## Brand Assets
 
-- **Logo**: belum ada, nama kelab dipaparkan sebagai teks
-- **Brand colours**: tiada, warna diambil daripada kad manila dan dakwat cop
-- **Fonts**: Archivo Narrow untuk label borang yang padat, Public Sans untuk bacaan (Google Fonts)
+- **Logo**: lencana sekolah dari laman rasmi (`assets/lencana.png`), nama kelab sebagai teks
+- **Brand colours**: maroon dan kuning sekolah, biru lencana hanya untuk cop dan jalur
+- **Fonts**: Anton untuk tajuk dan jumlah kerana hampir dengan tajuk laman sekolah, Public Sans untuk bacaan (Google Fonts)
 
 ## Imagery
 
-Tiada gambar hiasan. Hanya QR dan resit sebenar.
+Gambar bangunan sekolah di belakang tajuk halaman pilih nama. Selain itu hanya QR dan resit sebenar.
 
 ## Layout Principles
 
@@ -28,9 +29,9 @@ Tiada gambar hiasan. Hanya QR dan resit sebenar.
 
 ## Do / Don't
 
-- ✅ Cop merah hanya untuk bayaran yang disahkan
+- ✅ Cop biru hanya untuk bayaran yang disahkan
 - ✅ Setiap status ada teks atau bentuk sendiri, bukan warna sahaja
-- ❌ Kad statistik, carta hiasan, gradient, emoji dan bentuk pil
+- ❌ Kad statistik, carta hiasan, gradient lembut, emoji dan bentuk pil
 
 ## Design Source
 
@@ -39,3 +40,4 @@ Code first: laman sebenar ialah rujukan rupa.
 ## Approval Log
 
 - 2026-12-28: Hala tuju "kad yuran bercop", warna dan fon diluluskan oleh pemilik dalam perbincangan.
+- 2026-12-29: Pemilik meminta warna hijau diganti dengan identiti laman rasmi sekolah dan rupa yang lebih menarik. Rupa akhir menunggu maklum balas pemilik.

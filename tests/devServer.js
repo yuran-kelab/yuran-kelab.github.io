@@ -9,7 +9,7 @@ import { muatBackend, logMasukAdmin, PNG } from './mockGas.js';
 
 const akar = normalize(fileURLToPath(new URL('..', import.meta.url)));
 const PORT = Number(process.env.PORT) || 8766;
-const JENIS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
+const JENIS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 
 const be = muatBackend();
 const token = logMasukAdmin(be);

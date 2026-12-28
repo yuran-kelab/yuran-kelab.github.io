@@ -80,7 +80,9 @@ function papar(data) {
   const akhir = d.tahun_kini + 1;
   $('#tahun').replaceChildren(...Array.from({ length: akhir - d.tahun_mula + 1 }, (_, i) => d.tahun_mula + i)
     .map(t => h('option', { value: t, selected: t === d.tahun }, String(t))));
-  $('#kutipan').replaceChildren(h('strong', {}, rm(d.terkutip)), ` disahkan bagi ${d.tahun}. `, h('strong', {}, rm(d.belum)), ' belum dikutip.');
+  $('#kutipan').replaceChildren(
+    h('p', {}, h('strong', {}, rm(d.terkutip)), ` disahkan bagi ${d.tahun}. ${rm(d.belum)} belum dikutip.`),
+    h('progress', { max: d.terkutip + d.belum || 1, value: d.terkutip, 'aria-label': `Kutipan ${d.tahun}` }));
   paparJadual();
   for (const k of MEDAN) $(`#s-${k}`).value = d.tetapan[k];
   $('#s-qr').value = '';
@@ -106,7 +108,7 @@ function paparJadual() {
   $('#jadual').replaceChildren(...(g.length ? g.map(x => h('li', {},
     h('button', { type: 'button', class: 'baris-guru', onclick: () => bukaGuru(x) },
       h('span', { class: 'nama' }, x.nama, h('small', {}, KUMPULAN[x.kumpulan] + (x.aktif ? '' : ', tidak aktif'))),
-      h('span', { class: 'bayaran' }, h('span', {}, `${rm(x.disahkan)} daripada ${rm(x.yuran)}`), x.menunggu ? h('small', {}, `${rm(x.menunggu)} menunggu`) : null),
+      h('span', { class: 'bayaran' }, h('span', {}, `${rm(x.disahkan)} daripada ${rm(x.yuran)}`), h('progress', { max: x.yuran, value: x.disahkan, 'aria-hidden': 'true' }), x.menunggu ? h('small', {}, `${rm(x.menunggu)} menunggu`) : null),
       h('span', { class: 'keadaan' }, x.disahkan >= x.yuran ? h('span', { class: 'cop' }, 'Lunas') : `Baki ${rm(x.yuran - x.disahkan)}`))))
     : [h('li', { class: 'kosong' }, d.guru.length ? 'Tiada nama yang sepadan dengan carian ini.' : 'Belum ada nama. Tambah guru dan AKP di Tetapan.')]));
 }

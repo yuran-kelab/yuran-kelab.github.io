@@ -34,6 +34,7 @@
 
 ## Session Notes
 
+- 2026-12-29: Rupa ditukar kepada identiti sekolah (maroon dan kuning). Pelayan tidak berubah.
 - 2026-12-28: Pemilik menukar yuran bulanan kepada yuran tahunan ansuran, Guru RM200 dan AKP RM180.
 - 2026-12-28: Pemilik meluluskan reka bentuk penuh dalam satu mesej dan membenarkan pembinaan terus.
 - 2026-12-28: Pelayan dipasang dalam akaun DELIMa admin. Akaun ini diurus oleh KPM, jadi rancang pemindahan jika pemilik bertukar.
