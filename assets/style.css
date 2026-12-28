@@ -93,7 +93,7 @@ button[aria-pressed=true], button[aria-pressed=true]:hover { background: var(--c
 .akaun { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin: 24px 0 16px; padding-top: 16px; border-top: 1px solid var(--color-border); }
 .akaun strong { font-size: 1.25rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 #qr { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
-#qr img { background: #fff; border: 1px solid var(--color-border); object-fit: contain; }
+#qr img { background: #fff; border: 1px solid var(--color-border); height: auto; }
 
 /* Rekod */
 .rekod { border-top: 1px solid var(--color-border); }
