@@ -45,9 +45,9 @@ Guru melihat yurannya, membayar melalui bank dan menghantar bukti tanpa menghubu
 - AC-1 ✅ 2026-12-28: tempatan, browser dan `tests/backend.test.js`
 - AC-2 ✅ 2026-12-28: `tests/backend.test.js`
 - AC-3 ✅ 2026-12-28: `tests/backend.test.js`
-- AC-4 ⬜ QR dipaparkan secara tempatan; muat turun dan salin belum disemak pada telefon
+- AC-4 ⬜ QR dipaparkan pada laman sebenar; muat turun dan salin belum disemak pada telefon
 - AC-5 ✅ 2026-12-28: `tests/backend.test.js`
-- AC-6 ✅ 2026-12-28: `tests/backend.test.js` dengan tiruan emel; emel sebenar belum disemak
-- AC-7 ✅ 2026-12-28: tempatan, browser
+- AC-6 ✅ 2026-12-28: `tests/backend.test.js` dengan tiruan emel; emel sebenar diterima 2026-12-29
+- AC-7 ✅ 2026-12-29: laman sebenar
 - AC-8 ✅ 2026-12-28: tempatan, browser pada 375px
 - AC-9 ✅ 2026-12-28: `tests/backend.test.js`

@@ -2,11 +2,11 @@
 
 ## Current Phase
 
-- Dilancarkan, menunggu tetapan admin
+- Dilancarkan
 
 ## Current Goal
 
-- Uji satu bayaran sebenar
+- Uji salin nombor akaun dan imbas QR dari telefon sebenar
 
 ## Features
 

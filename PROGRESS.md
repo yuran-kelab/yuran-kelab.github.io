@@ -1,6 +1,6 @@
 # Progress
 
-Kemas kini: 2026-12-28
+Kemas kini: 2026-12-29
 
 ## Siap
 
@@ -12,10 +12,11 @@ Kemas kini: 2026-12-28
 - 68 nama (54 guru, 14 AKP) dimasukkan ke dalam Sheet (nama sahaja, tanpa No. KP)
 - Repo GitHub dan laman https://yuran-kelab.github.io/
 - Pelayan sebenar diuji tanpa sesi Google: senarai nama, kad, dan penolakan akses admin
+- Bayaran ujian RM1 pada laman sebenar: resit, emel, pengesahan, cop dan pembatalan
+- Admin menetapkan kata laluan, akaun bank dan QR. Kutipan bermula 2027
 
 ## Belum
 
-- [ ] Admin tetapkan kata laluan, tahun mula, akaun bank dan QR
-- [ ] Uji satu bayaran sebenar dari telefon hingga cop Disahkan
+- [ ] Uji salin nombor akaun dan imbas QR dari telefon sebenar
 
 Status setiap ciri: [context/progress-tracker.md](context/progress-tracker.md)

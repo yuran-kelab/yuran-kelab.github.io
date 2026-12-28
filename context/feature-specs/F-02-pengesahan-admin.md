@@ -39,4 +39,5 @@ Admin menyemak resit dan menentukan bayaran yang diterima.
 - AC-1 hingga AC-3 ✅ 2026-12-28: `tests/backend.test.js`
 - AC-4 hingga AC-6 ✅ 2026-12-28: tempatan, browser dan `tests/backend.test.js`
 - AC-7 ✅ 2026-12-28: `tests/backend.test.js`
-- Semua AC ⬜ belum disemak pada pelayan Google sebenar
+- AC-3 hingga AC-7 ✅ 2026-12-29: laman sebenar, satu bayaran ujian RM1 disahkan kemudian dibatalkan
+- AC-1 dan AC-2 ⬜ had cubaan belum disemak pada pelayan sebenar
