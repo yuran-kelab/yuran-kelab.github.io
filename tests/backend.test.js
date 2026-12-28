@@ -159,3 +159,13 @@ test('setup selamat dijalankan semula', () => {
   const baharu = muatBackend(() => new Date('2026-12-29T04:00:00Z'));
   assert.deepEqual(baharu.helaian.Tetapan.d.filter(x => x[0].startsWith('yuran')), [['yuran_guru_2026', '200'], ['yuran_akp_2026', '180']]);
 });
+
+test('F-01: baki tidak negatif apabila yuran berkurang selepas bayaran disahkan', () => {
+  const { be, token, a, bayar } = sedia();
+  bayar({ dibayar: 200 });
+  be.post({ action: 'sahkan', token, id: be.post({ action: 'data', token }).menunggu[0].id });
+  const d = be.post({ action: 'ubahGuru', token, guru: a.id, nama: a.nama, aktif: true, kumpulan: 'akp', tahun: 2027 });
+  for (const k of [be.post({ action: 'kad', guru: a.id, tahun: 2027 }), d.guru.find(g => g.id === a.id)]) {
+    assert.deepEqual([k.belum, k.baki, k.lebihan, k.lunas], [0, 0, 20, true]);
+  }
+});

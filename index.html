@@ -10,9 +10,9 @@
   <link rel="icon" href="assets/lencana.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=2">
+  <link rel="stylesheet" href="assets/style.css?v=3">
   <title>Kad yuran kelab</title>
-  <script type="module" src="src/guru.js?v=2"></script>
+  <script type="module" src="src/guru.js?v=3"></script>
 </head>
 <body>
   <header class="atas">
@@ -61,27 +61,30 @@
           <p id="nota-kemajuan" class="nota"></p>
           <h2>Rekod bayaran</h2>
           <div id="rekod"></div>
+          <p id="mesej-rekod" class="mesej" role="status"></p>
           </div>
         </section>
 
         <section class="bayar panel" aria-labelledby="tajuk-bayar">
           <h2 id="tajuk-bayar">Buat bayaran</h2>
           <p id="tiada-baki" class="kosong" hidden></p>
-          <div id="medan-bayar">
+          <fieldset id="medan-bayar" aria-labelledby="tajuk-bayar">
           <h3>1. Pilih jumlah</h3>
           <div id="pilihan" class="pilihan" role="group" aria-label="Pilihan jumlah"></div>
           <label for="dibayar">Atau taip jumlah lain (RM)</label>
-          <input id="dibayar" type="number" inputmode="decimal" min="0.01" step="0.01" aria-describedby="nota-jumlah">
+          <input id="dibayar" type="number" inputmode="decimal" min="0.01" step="0.01" aria-describedby="ralat-dibayar nota-jumlah">
+          <p id="ralat-dibayar" class="ralat" role="alert"></p>
           <p id="nota-jumlah" class="nota"></p>
           <h3>2. Bayar melalui bank</h3>
           <div id="akaun-bank"></div>
           <div id="qr"></div>
           <h3>3. Hantar resit</h3>
           <label for="fail">Gambar atau PDF resit bank</label>
-          <input id="fail" type="file" accept="image/jpeg,image/png,application/pdf" aria-describedby="nota-fail">
+          <input id="fail" type="file" accept="image/jpeg,image/png,application/pdf" aria-describedby="ralat-fail nota-fail">
+          <p id="ralat-fail" class="ralat" role="alert"></p>
           <p id="nota-fail" class="nota">JPG, PNG atau PDF, sehingga 5 MB. Resit hanya boleh dibuka oleh admin dan digunakan untuk mengesahkan bayaran ini.</p>
           <button id="hantar" type="submit">Hantar resit</button>
-          </div>
+          </fieldset>
           <p id="mesej-hantar" class="mesej" role="status"></p>
         </section>
       </form>

@@ -148,7 +148,10 @@ function yuran_(t, kumpulan, tahun) {
 function kira_(bayaran, g, tahun, t) {
   const jumlah = status => bulat_(bayaran.filter(b => b.guru === g.id && b.tahun === String(tahun) && b.status === status).reduce((j, b) => j + Number(b.dibayar), 0));
   const o = { yuran: yuran_(t, g.kumpulan || 'guru', tahun), disahkan: jumlah('disahkan'), menunggu: jumlah('menunggu') };
-  o.baki = Math.max(0, bulat_(o.yuran - o.disahkan - o.menunggu));
+  o.baki = Math.max(0, bulat_(o.yuran - o.disahkan - o.menunggu)); // had bayaran baharu
+  o.belum = Math.max(0, bulat_(o.yuran - o.disahkan)); // belum disahkan admin
+  o.lebihan = Math.max(0, bulat_(o.disahkan - o.yuran)); // yuran diturunkan atau kumpulan ditukar selepas bayar
+  o.lunas = !o.belum;
   return o;
 }
 
@@ -310,7 +313,7 @@ function data_(b) {
     menunggu: semua.filter(r => r.status === 'menunggu').map(papar),
     bayaran: semua.filter(r => r.tahun === String(tahun)).map(papar).reverse(),
     terkutip: bulat_(semua.filter(r => r.status === 'disahkan' && r.tahun === String(tahun)).reduce((j, r) => j + Number(r.dibayar), 0)),
-    belum: bulat_(senarai.filter(g => g.aktif).reduce((j, g) => j + Math.max(0, g.yuran - g.disahkan), 0)),
+    belum: bulat_(senarai.filter(g => g.aktif).reduce((j, g) => j + g.belum, 0)),
     tetapan: Object.assign(KUNCI_TETAPAN.reduce((o, k) => { o[k] = t[k] || ''; return o; }, {}), {
       ada_qr: !!t.qr, mula: mulaTahun_(t),
       yuran_guru: yuran_(t, 'guru', tahunYuran_(mulaTahun_(t))), yuran_akp: yuran_(t, 'akp', tahunYuran_(mulaTahun_(t))),

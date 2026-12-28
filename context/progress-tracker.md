@@ -28,6 +28,8 @@
 
 ## Architecture Decisions
 
+- Baki, lebihan dan lunas dikira di pelayan sahaja (`kira_`). Laman hanya memaparkan
+- Nombor `?v=` dalam HTML dan import `src/` dinaikkan bersama setiap kali laman diterbitkan
 - GitHub Pages dan Apps Script dipilih kerana sama seperti eTuntutan dan memenuhi keperluan Google Sheet
 - Supabase ditolak kerana pemilik mahu Google Sheet
 - Laman terus dalam Apps Script ditolak kerana kurang sesuai dengan aliran GitHub

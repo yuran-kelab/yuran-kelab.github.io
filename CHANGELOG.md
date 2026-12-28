@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.1 (2026-12-29)
+
+- Borang bayaran dikunci semasa kad tahun lain dimuatkan, supaya bayaran tidak masuk ke tahun yang salah
+- Baki tidak lagi negatif apabila yuran berkurang selepas bayaran. Bayaran lebih ditunjukkan kepada guru dan admin
+- Tetapan yang belum disimpan tidak hilang apabila admin membuat perubahan lain
+- Tahun yang dipaparkan kepada admin sentiasa pilihan terakhir
+- Ralat borang bayaran muncul di bawah medan berkenaan
+- Resit PNG masih boleh dimuat turun tanpa lencana, dan kegagalan dimaklumkan
+- Admin melihat pengesahan selepas setiap perubahan, dan fokus papan kekunci kekal
+- Pelayan versi 4
+
 ## 1.2.0 (2026-12-29)
 
 - Rupa baharu mengikut laman rasmi sekolah: maroon, kuning, lencana dan jalur kuning putih biru

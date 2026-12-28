@@ -7,7 +7,7 @@ Kemas kini: 2026-12-29
 - Spesifikasi F-01, F-02 dan F-03 diluluskan
 - Pelayan, dashboard guru dan dashboard admin
 - Ujian pelayan dan ujian aliran penuh dalam browser dengan data contoh
-- Google Sheet, Apps Script (versi 3) dan web app dipasang dalam akaun DELIMa admin
+- Google Sheet, Apps Script (versi 4) dan web app dipasang dalam akaun DELIMa admin
 - Yuran tahunan ansuran: Guru RM200, AKP RM180
 - 68 nama (54 guru, 14 AKP) dimasukkan ke dalam Sheet (nama sahaja, tanpa No. KP)
 - Repo GitHub dan laman https://yuran-kelab.github.io/
@@ -15,6 +15,7 @@ Kemas kini: 2026-12-29
 - Bayaran ujian RM1 pada laman sebenar: resit, emel, pengesahan, cop dan pembatalan
 - Admin menetapkan kata laluan, akaun bank dan QR. Kutipan bermula 2027
 - Rupa baharu mengikut identiti sekolah (1.2.0)
+- Audit UI: 9 masalah dibaiki (1.2.1)
 
 ## Belum
 

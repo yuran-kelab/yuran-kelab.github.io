@@ -11,6 +11,7 @@ export async function api(action, data = {}) {
   } catch {
     throw new Error(!API ? 'Sistem belum disambungkan ke pelayan.' : navigator.onLine ? 'Pelayan tidak dapat dihubungi. Cuba lagi.' : 'Tiada sambungan internet. Cuba lagi.');
   }
+  if (r.kod === 'sesi') dispatchEvent(new Event('sesi-tamat'));
   if (!r.ok) throw Object.assign(new Error(r.ralat), { kod: r.kod });
   return r;
 }

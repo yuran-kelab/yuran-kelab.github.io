@@ -15,6 +15,7 @@ Cerah sahaja. Warna diambil daripada lencana dan laman rasmi SMK Raja Permaisuri
 | Maroon (butang, pautan, kad) | `--color-accent` | `#721820` |
 | Maroon gelap (kepala halaman) | `--color-accent-dark` | `#4F0E14` |
 | Kuning (pilihan aktif, nombor akaun, tajuk) | `--color-gold` | `#FCD116` |
+| Biru jalur lencana | `--color-blue` | `#1C8BCB` |
 | Kuning lembut (hover, menunggu) | `--color-gold-soft` | `#FFF3BF` |
 | Borders | `--color-border` | `#D3C8C9` |
 | Sempadan medan | `--color-field` | `#857477` |

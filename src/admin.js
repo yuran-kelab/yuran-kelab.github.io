@@ -1,8 +1,9 @@
-import { api } from './api.js';
-import { $, KUMPULAN, STATUS, h, kerja, mesej, rm, sediaFail, tarikh, urlFail } from './util.js';
+import { api } from './api.js?v=3';
+import { $, KUMPULAN, STATUS, giliran, h, kerja, mesej, rm, sediaFail, tarikh, urlFail } from './util.js?v=3';
 
 const MEDAN = ['kelab', 'yuran_guru', 'yuran_akp', 'mula', 'bank', 'akaun', 'pemilik', 'emel'];
 let d, langkah = 'masuk', urlResit;
+const ambilGiliran = giliran();
 const token = () => sessionStorage.getItem('token');
 const admin = (action, data) => api(action, { ...data, token: token() });
 
@@ -23,6 +24,7 @@ function setLangkah(l) {
 
 function keluar(teks = '') {
   sessionStorage.removeItem('token');
+  ambilGiliran();
   d = null;
   if ($('#dialog').open) $('#dialog').close();
   $('#panel').hidden = $('#nav').hidden = $('#keluar').hidden = true;
@@ -48,7 +50,7 @@ $('#borang-masuk').onsubmit = e => {
   }).then(() => selepas?.());
 };
 $('#keluar').onclick = () => { admin('keluar').catch(() => {}); keluar(); };
-addEventListener('sesi-tamat', () => keluar('Sesi tamat. Sila log masuk semula.'));
+addEventListener('sesi-tamat', () => token() && keluar('Sesi tamat. Sila log masuk semula.'));
 
 // ---------- Data ----------
 
@@ -56,18 +58,34 @@ async function muat(tahun) {
   $('#masuk').hidden = true;
   $('#panel').hidden = $('#nav').hidden = $('#keluar').hidden = false;
   mesej($('#mesej'), 'Memuatkan data…');
+  const masih = ambilGiliran();
   try {
-    papar(await admin('data', { tahun }));
-    mesej($('#mesej'), '');
+    const data = await admin('data', { tahun });
+    if (!masih()) return;
+    papar(data);
   } catch (e) {
-    if (e.kod === 'sesi') return keluar(e.message);
+    if (!masih()) return;
     if (d) $('#tahun').value = d.tahun;
     $('#mesej').replaceChildren(e.message + ' ', h('button', { type: 'button', class: 'kedua', onclick: () => muat(tahun) }, 'Cuba lagi'));
     $('#mesej').classList.add('ralat');
   }
 }
 
+// Simpan perubahan. Tahun dikunci supaya muatan lain tidak membaca data sebelum perubahan ini siap
+async function ubah(action, data) {
+  $('#tahun').disabled = true;
+  try {
+    const baharu = await admin(action, { tahun: d.tahun, ...data });
+    ambilGiliran();
+    if (token()) papar(baharu);
+    return baharu;
+  } finally {
+    $('#tahun').disabled = false;
+  }
+}
+
 function papar(data) {
+  if (!d) isiTetapan(data);
   d = data;
   $('#kelab').textContent = d.tetapan.kelab;
   document.title = `Admin ${d.tetapan.kelab}`;
@@ -84,6 +102,11 @@ function papar(data) {
     h('p', {}, h('strong', {}, rm(d.terkutip)), ` disahkan bagi ${d.tahun}. ${rm(d.belum)} belum dikutip.`),
     h('progress', { max: d.terkutip + d.belum || 1, value: d.terkutip, 'aria-label': `Kutipan ${d.tahun}` }));
   paparJadual();
+  mesej($('#mesej'), '');
+}
+
+// Berasingan daripada papar supaya input yang belum disimpan tidak ditimpa
+function isiTetapan(d) {
   for (const k of MEDAN) $(`#s-${k}`).value = d.tetapan[k];
   $('#s-qr').value = '';
   $('#nota-yuran').textContent = `Perubahan yuran berkuat kuasa mulai ${Math.max(d.tahun_kini, d.tahun_mula)}. Tahun sebelumnya tidak berubah.`;
@@ -98,18 +121,18 @@ function barisBayaran(b, denganNama) {
       b.sebab && h('p', { class: 'nota' }, `Sebab: ${b.sebab}`)),
     h('div', { class: 'hujung' },
       !denganNama && h('span', { class: `tanda ${b.status}` }, STATUS[b.status]),
-      h('button', { type: 'button', class: denganNama ? '' : 'kedua', onclick: () => bukaResit(b) }, b.status === 'menunggu' ? 'Semak resit' : 'Lihat resit')));
+      h('button', { type: 'button', class: denganNama ? '' : 'kedua', 'data-id': b.id, onclick: () => bukaResit(b) }, b.status === 'menunggu' ? 'Semak resit' : 'Lihat resit')));
 }
 
 function paparJadual() {
   const cari = $('#cari').value.trim().toLowerCase();
   const belum = $('#belum').checked;
-  const g = d.guru.filter(x => x.nama.toLowerCase().includes(cari) && (!belum || (x.aktif && x.disahkan < x.yuran)));
+  const g = d.guru.filter(x => x.nama.toLowerCase().includes(cari) && (!belum || (x.aktif && !x.lunas)));
   $('#jadual').replaceChildren(...(g.length ? g.map(x => h('li', {},
-    h('button', { type: 'button', class: 'baris-guru', onclick: () => bukaGuru(x) },
+    h('button', { type: 'button', class: 'baris-guru', 'data-id': x.id, onclick: () => bukaGuru(x) },
       h('span', { class: 'nama' }, x.nama, h('small', {}, KUMPULAN[x.kumpulan] + (x.aktif ? '' : ', tidak aktif'))),
-      h('span', { class: 'bayaran' }, h('span', {}, `${rm(x.disahkan)} daripada ${rm(x.yuran)}`), h('progress', { max: x.yuran, value: x.disahkan, 'aria-hidden': 'true' }), x.menunggu ? h('small', {}, `${rm(x.menunggu)} menunggu`) : null),
-      h('span', { class: 'keadaan' }, x.disahkan >= x.yuran ? h('span', { class: 'cop' }, 'Lunas') : `Baki ${rm(x.yuran - x.disahkan)}`))))
+      h('span', { class: 'bayaran' }, h('span', {}, `${rm(x.disahkan)} daripada ${rm(x.yuran)}`), h('progress', { max: x.yuran, value: x.disahkan, 'aria-hidden': 'true' }), x.menunggu ? h('small', {}, `${rm(x.menunggu)} menunggu`) : null, x.lebihan ? h('small', {}, `Lebih ${rm(x.lebihan)}`) : null),
+      h('span', { class: 'keadaan' }, x.lunas ? h('span', { class: 'cop' }, 'Lunas') : `Baki ${rm(x.belum)}`))))
     : [h('li', { class: 'kosong' }, d.guru.length ? 'Tiada nama yang sepadan dengan carian ini.' : 'Belum ada nama. Tambah guru dan AKP di Tetapan.')]));
 }
 
@@ -119,6 +142,14 @@ function buka(tajuk, ...isi) {
   $('#d-tajuk').textContent = tajuk;
   $('#d-isi').replaceChildren(...isi.filter(Boolean));
   if (!$('#dialog').open) $('#dialog').showModal();
+}
+
+// Tutup dialog, sahkan hasilnya dan kembalikan fokus kepada baris yang sudah dilukis semula
+function siap(teks, ...id) {
+  $('#dialog').close();
+  mesej($('#mesej'), teks);
+  const s = $('#panel > section:not([hidden])');
+  (id.map(i => s.querySelector(`[data-id="${i}"]`)).find(Boolean) || s.querySelector('button') || s.querySelector('h1')).focus();
 }
 
 function bukaGuru(g) {
@@ -133,8 +164,8 @@ function bukaGuru(g) {
     h('form', { onsubmit: e => {
       e.preventDefault();
       kerja(simpan, 'Menyimpan…', m, async () => {
-        papar(await admin('ubahGuru', { guru: g.id, nama: nama.value, aktif: aktif.checked, kumpulan: kumpulan.value, tahun: d.tahun }));
-        $('#dialog').close();
+        await ubah('ubahGuru', { guru: g.id, nama: nama.value, aktif: aktif.checked, kumpulan: kumpulan.value });
+        siap(`Perubahan bagi ${nama.value} sudah disimpan.`, g.id);
       });
     } },
     h('label', { for: 'u-nama' }, 'Nama'), nama,
@@ -145,18 +176,18 @@ function bukaGuru(g) {
 async function bukaResit(b) {
   const gambar = h('div', { class: 'resit' }, h('p', { class: 'nota' }, 'Memuatkan resit…'));
   const m = h('p', { class: 'mesej', role: 'status' });
-  const hantar = (butang, teks, action, data) => kerja(butang, teks, m, async () => {
-    papar(await admin(action, { id: b.id, tahun: d.tahun, ...data }));
-    $('#dialog').close();
+  const hantar = (butang, teks, hasil, action, data) => kerja(butang, teks, m, async () => {
+    await ubah(action, { id: b.id, ...data });
+    siap(`Bayaran ${rm(b.dibayar)} daripada ${b.nama} sudah ${hasil}.`, b.id, b.guru);
   });
-  const sah = h('button', { type: 'button', onclick: () => hantar(sah, 'Mengesahkan…', 'sahkan') }, `Sahkan ${rm(b.dibayar)}`);
+  const sah = h('button', { type: 'button', onclick: () => hantar(sah, 'Mengesahkan…', 'disahkan', 'sahkan') }, `Sahkan ${rm(b.dibayar)}`);
   const sebab = h('input', { id: 'sebab', maxlength: 200, required: true });
   const tolak = h('button', { type: 'submit', class: 'bahaya' }, b.status === 'disahkan' ? 'Batalkan pengesahan' : 'Tolak bayaran');
   buka(b.nama,
     h('p', {}, `Yuran ${b.tahun}, `, h('strong', {}, rm(b.dibayar)), '. Pastikan jumlah pada resit sama.'),
     gambar,
     b.status === 'menunggu' && sah,
-    b.status !== 'ditolak' && h('form', { class: 'tolak', onsubmit: e => { e.preventDefault(); hantar(tolak, 'Menolak…', 'tolak', { sebab: sebab.value }); } },
+    b.status !== 'ditolak' && h('form', { class: 'tolak', onsubmit: e => { e.preventDefault(); hantar(tolak, 'Menolak…', 'ditolak', 'tolak', { sebab: sebab.value }); } },
       h('label', { for: 'sebab' }, 'Sebab jika ditolak (guru akan melihatnya)'), sebab, tolak),
     m);
   try {
@@ -166,7 +197,6 @@ async function bukaResit(b) {
     const pautan = h('a', { href: urlResit, target: '_blank', rel: 'noopener' }, 'Buka resit dalam tab baharu');
     gambar.replaceChildren(...(resit.jenis === 'application/pdf' ? [] : [h('img', { src: urlResit, alt: `Resit bank ${b.nama}` })]), pautan);
   } catch (e) {
-    if (e.kod === 'sesi') return keluar(e.message);
     gambar.replaceChildren(h('p', { class: 'ralat' }, e.message), h('button', { type: 'button', class: 'kedua', onclick: () => bukaResit(b) }, 'Muat semula resit'));
   }
 }
@@ -187,7 +217,7 @@ $('#borang-tetapan').onsubmit = e => {
     const tetapan = Object.fromEntries(MEDAN.map(k => [k, $(`#s-${k}`).value]));
     const gambar = $('#s-qr').files[0];
     const qr = gambar && await sediaFail(gambar, { sisi: 1000, had: 1 });
-    papar(await admin('simpanTetapan', { tetapan, qr }));
+    isiTetapan(await ubah('simpanTetapan', { tetapan, qr }));
     mesej(m, 'Tetapan sudah disimpan.');
   });
 };
@@ -195,9 +225,9 @@ $('#borang-guru').onsubmit = e => {
   e.preventDefault();
   const f = e.target, m = f.querySelector('.mesej'), asal = d.guru.length;
   kerja(f.querySelector('button'), 'Menambah…', m, async () => {
-    papar(await admin('tambahGuru', { nama: $('#g-nama').value, kumpulan: $('#g-kumpulan').value, tahun: d.tahun }));
+    const { guru } = await ubah('tambahGuru', { nama: $('#g-nama').value, kumpulan: $('#g-kumpulan').value });
     $('#g-nama').value = '';
-    mesej(m, `${d.guru.length - asal} nama ditambah.`);
+    mesej(m, `${guru.length - asal} nama ditambah.`);
   });
 };
 $('#cari').oninput = $('#belum').onchange = paparJadual;
@@ -210,6 +240,7 @@ function tukarBahagian() {
     $(a.getAttribute('href')).hidden = !ini;
     if (ini) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   }
+  document.querySelectorAll('#panel .mesej:not(.ralat)').forEach(m => mesej(m, ''));
   scrollTo(0, 0);
 }
 addEventListener('hashchange', tukarBahagian);

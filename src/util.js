@@ -26,6 +26,12 @@ export function mesej(el, teks, ralat = false) {
   el.classList.toggle('ralat', ralat);
 }
 
+// Ambil giliran sebelum meminta data; semak giliran itu sebelum memapar supaya jawapan lama tidak menimpa yang baharu
+export const giliran = () => {
+  let n = 0;
+  return () => { const ini = ++n; return () => ini === n; };
+};
+
 // Kunci butang semasa kerja berjalan dan papar ralat di tempat yang diberi
 export async function kerja(butang, teks, tempat, fn) {
   const asal = butang.textContent;
@@ -36,7 +42,6 @@ export async function kerja(butang, teks, tempat, fn) {
     return await fn();
   } catch (e) {
     mesej(tempat, e.message, true);
-    if (e.kod === 'sesi') dispatchEvent(new Event('sesi-tamat'));
   } finally {
     butang.disabled = false;
     butang.textContent = asal;

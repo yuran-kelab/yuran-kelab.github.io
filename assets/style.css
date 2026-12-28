@@ -6,6 +6,7 @@
   --color-accent: #721820;
   --color-accent-dark: #4F0E14;
   --color-gold: #FCD116;
+  --color-blue: #1C8BCB;
   --color-gold-soft: #FFF3BF;
   --color-border: #D3C8C9;
   --color-field: #857477;
@@ -38,12 +39,12 @@ a[href], button, select, summary, input[type=checkbox], input[type=file], label:
 /* Kepala */
 .atas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 10px 16px; background: var(--color-accent-dark); color: #fff; }
 .atas :focus-visible, .wira :focus-visible, .kad-atas :focus-visible { outline-color: var(--color-gold); }
-.jenama { display: flex; align-items: center; gap: 12px; flex: 1 1 0; min-width: 200px; }
+.jenama { display: flex; align-items: center; gap: 12px; flex: 1 1 0; min-width: 150px; }
 .jenama img { flex: none; }
 .jenama p { margin: 0; }
 .nama-kelab { font: 400 1.125rem/1.25 var(--font-heading); letter-spacing: .02em; overflow-wrap: anywhere; }
 .nama-sekolah { font-size: .875rem; line-height: 1.35; color: var(--color-gold); }
-.atas nav { display: flex; gap: 20px; order: 1; width: 100%; }
+.atas nav { display: flex; gap: 16px; order: 1; width: 100%; }
 .atas nav a { display: flex; align-items: center; gap: 4px; min-height: 44px; color: #fff; text-decoration: none; border-bottom: 3px solid transparent; }
 .atas nav a:hover { border-color: #fff; }
 .atas nav a[aria-current] { border-color: var(--color-gold); font-weight: 700; }
@@ -73,6 +74,9 @@ form > button { margin-top: 20px; }
 .nota { margin: 4px 0 0; color: var(--color-text-soft); font-size: .875rem; line-height: 1.45; }
 .mesej { margin: 12px 0; }
 .mesej:empty { margin: 0; }
+.ralat:empty { margin: 0; }
+#mesej:not(:empty) { position: sticky; top: 8px; z-index: 1; margin: 0 0 16px; padding: 10px 16px; border-radius: 6px; background: var(--color-gold-soft); }
+[aria-invalid=true] { outline: 2px solid var(--color-error); }
 .ralat { color: var(--color-error); font-weight: 600; }
 .kosong { max-width: 60ch; padding: 12px 0; color: var(--color-text-soft); }
 .dua-lajur { display: grid; gap: 24px; }
@@ -89,7 +93,7 @@ progress::-moz-progress-bar { background: var(--color-accent); }
 /* Pilih nama */
 .wira { position: relative; display: grid; grid-template-columns: minmax(16px, 1fr) minmax(0, 1080px) minmax(16px, 1fr); padding: 40px 0 44px; background: var(--color-accent-dark); color: #fff; overflow: hidden; }
 .wira > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.wira::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 9px; background: linear-gradient(#FCD116 0 3px, #fff 0 6px, #1C8BCB 0); }
+.wira::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 9px; background: linear-gradient(var(--color-gold) 0 3px, #fff 0 6px, var(--color-blue) 0); }
 .wira > div { position: relative; grid-column: 2; }
 .wira h1 { max-width: 15ch; margin-bottom: 12px; color: #fff; font-size: clamp(2.5rem, 9vw, 4rem); line-height: 1.12; }
 .wira h1 span { color: var(--color-gold); }
@@ -120,6 +124,8 @@ progress::-moz-progress-bar { background: var(--color-accent); }
 .cop.besar { margin-right: 8px; padding: 6px 16px; border-width: 4px; font-size: 2.25rem; }
 
 /* Bayar */
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+[aria-busy=true] :is(.kad-badan, .bayar) { opacity: .5; }
 .pilihan { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .pilihan button { min-height: 60px; padding: 8px 10px; font: 400 1.25rem/1.2 var(--font-heading); letter-spacing: .02em; }
 button[aria-pressed=true], button[aria-pressed=true]:hover { border-color: var(--color-accent); background: var(--color-gold); color: var(--color-accent-dark); box-shadow: inset 0 0 0 2px var(--color-accent); }
@@ -175,7 +181,7 @@ dialog::backdrop { background: rgb(36 6 10 / .7); }
 
 @media (min-width: 600px) {
   .atas { gap: 4px 24px; padding-inline: 24px; }
-  .atas nav { order: 0; width: auto; }
+  .atas nav { order: 0; gap: 20px; width: auto; }
   .senarai-nama { grid-template-columns: 1fr 1fr; }
   .baris-guru { grid-template-columns: 1fr 250px 130px; }
   .baris-guru .nama { grid-column: auto; }

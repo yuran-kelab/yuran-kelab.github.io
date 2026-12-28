@@ -1,8 +1,9 @@
-import { api } from './api.js';
-import { muatTurunResit } from './resit.js';
-import { $, KUMPULAN, STATUS, h, kerja, mesej, muatTurun, rm, sediaFail, tarikh, urlFail } from './util.js';
+import { api } from './api.js?v=3';
+import { muatTurunResit } from './resit.js?v=3';
+import { $, KUMPULAN, STATUS, giliran, h, kerja, mesej, muatTurun, rm, sediaFail, tarikh, urlFail } from './util.js?v=3';
 
-let info, kad, idHantar, permintaan = 0;
+const ambilGiliran = giliran();
+let info, kad, idHantar;
 
 async function mula() {
   $('#pilih').hidden = !!localStorage.getItem('guru'); // papar tajuk segera, senarai menyusul
@@ -42,21 +43,29 @@ function tapisNama() {
 }
 
 async function bukaKad(guru) {
-  const ini = ++permintaan;
+  const masih = ambilGiliran();
   $('#pilih').hidden = true;
   mesej($('#status'), 'Memuatkan kad yuran…');
   mesej($('#mesej-hantar'), '');
+  // Kad lama masih kelihatan semasa menunggu, jadi bayaran dikunci supaya tidak masuk ke tahun yang salah
+  sibuk(true);
   try {
     const k = await api('kad', { guru, tahun: Number($('#tahun').value) });
-    if (ini !== permintaan) return; // tahun atau nama sudah ditukar semasa menunggu
+    if (!masih()) return;
     localStorage.setItem('guru', guru);
     paparKad(guru, k);
     mesej($('#status'), '');
   } catch (e) {
-    if (ini !== permintaan) return;
+    if (!masih()) return;
     if (kad?.guru === guru) $('#tahun').value = kad.tahun; else paparPilih();
     mesej($('#status'), e.message, true);
   }
+  sibuk(false);
+}
+
+function sibuk(ya) {
+  $('#medan-bayar').disabled = ya;
+  $('#kad').setAttribute('aria-busy', ya);
 }
 
 function paparKad(guru, k) {
@@ -66,11 +75,11 @@ function paparKad(guru, k) {
   $('#nama-guru').textContent = k.nama;
   $('#kumpulan').textContent = KUMPULAN[k.kumpulan];
   $('#yuran').textContent = rm(k.yuran);
-  $('#baki').textContent = rm(k.yuran - k.disahkan);
+  $('#baki').textContent = rm(k.belum);
   $('#kemajuan').max = k.yuran;
   $('#kemajuan').value = k.disahkan;
-  $('#nota-kemajuan').textContent = `${rm(k.disahkan)} sudah disahkan${k.menunggu ? `, ${rm(k.menunggu)} menunggu pengesahan` : ''}.`;
-  $('#lunas').hidden = k.disahkan < k.yuran;
+  $('#nota-kemajuan').textContent = `${rm(k.disahkan)} sudah disahkan${k.menunggu ? `, ${rm(k.menunggu)} menunggu pengesahan` : ''}.${k.lebihan ? ` Bayaran lebih ${rm(k.lebihan)}, sila hubungi admin.` : ''}`;
+  $('#lunas').hidden = !k.lunas;
   $('#rekod').replaceChildren(k.bayaran.length
     ? h('ul', { class: 'rekod' }, k.bayaran.map(b => h('li', {},
       h('div', {},
@@ -78,7 +87,7 @@ function paparKad(guru, k) {
         h('p', { class: 'nota' }, tarikh(b.masa)),
         b.sebab && h('p', { class: 'ralat' }, `Sebab: ${b.sebab}`)),
       h('span', { class: b.status === 'disahkan' ? 'cop' : `tanda ${b.status}` }, STATUS[b.status]),
-      b.status === 'disahkan' && h('button', { type: 'button', class: 'kedua', onclick: () => muatTurunResit(b, k.nama, info.kelab) }, 'Muat turun resit'))))
+      b.status === 'disahkan' && h('button', { type: 'button', class: 'kedua', onclick: e => kerja(e.currentTarget, 'Menyediakan resit…', $('#mesej-rekod'), () => muatTurunResit(b, k.nama, info.kelab)) }, 'Muat turun resit'))))
     : h('p', { class: 'kosong' }, `Belum ada bayaran bagi ${k.tahun}.`));
   $('#medan-bayar').hidden = !k.baki;
   $('#tiada-baki').hidden = !!k.baki;
@@ -88,10 +97,22 @@ function paparKad(guru, k) {
   $('#pilihan').replaceChildren(...[...[20, 50, 100].filter(n => n < k.baki).map(n => [n, `RM${n}`]), [k.baki, `Semua baki ${rm(k.baki)}`]]
     .map(([n, teks]) => h('button', { type: 'button', class: 'kedua', value: n, onclick: () => { $('#dibayar').value = n.toFixed(2); tandaPilihan(); } }, teks)));
   $('#fail').value = $('#dibayar').value = '';
+  mesej($('#mesej-rekod'), '');
+  ralatMedan('fail', '');
   tandaPilihan();
 }
 
+function ralatMedan(id, teks) {
+  const medan = $('#' + id);
+  $('#ralat-' + id).textContent = teks;
+  medan.setAttribute('aria-invalid', !!teks);
+  if (!teks) return;
+  medan.focus({ preventScroll: true });
+  medan.scrollIntoView({ block: 'center' });
+}
+
 function tandaPilihan() {
+  ralatMedan('dibayar', '');
   const n = Number($('#dibayar').value);
   document.querySelectorAll('#pilihan button').forEach(b => b.setAttribute('aria-pressed', Number(b.value) === n));
 }
@@ -124,18 +145,20 @@ function paparAkaun() {
 
 $('#cuba').onclick = mula;
 $('#cari').oninput = tapisNama;
-$('#tukar').onclick = () => { permintaan++; localStorage.removeItem('guru'); paparPilih(); $('#cari').focus(); };
+$('#tukar').onclick = () => { ambilGiliran(); localStorage.removeItem('guru'); paparPilih(); $('#cari').focus(); };
 $('#tahun').onchange = () => kad && bukaKad(kad.guru);
 $('#dibayar').oninput = tandaPilihan;
+$('#fail').onchange = () => ralatMedan('fail', '');
 $('#borang').onsubmit = e => {
   e.preventDefault();
   const m = $('#mesej-hantar');
   const dibayar = Number($('#dibayar').value);
   const fail = $('#fail').files[0];
-  const kurang = !(dibayar > 0) ? ['Pilih atau isi jumlah bayaran.', $('#dibayar')]
-    : dibayar > kad.baki ? [`Jumlah melebihi had ${rm(kad.baki)}.`, $('#dibayar')]
-      : !fail ? ['Pilih gambar atau PDF resit bank.', $('#fail')] : null;
-  if (kurang) { mesej(m, kurang[0], true); kurang[1].focus(); return; }
+  const kurang = !(dibayar > 0) ? ['dibayar', 'Pilih atau isi jumlah bayaran.']
+    : dibayar > kad.baki ? ['dibayar', `Jumlah melebihi had ${rm(kad.baki)}.`]
+      : !fail ? ['fail', 'Pilih gambar atau PDF resit bank.'] : null;
+  mesej(m, '');
+  if (kurang) return ralatMedan(...kurang);
   const { guru, tahun } = kad;
   const kunci = [$('#tukar'), $('#tahun')];
   kunci.forEach(x => { x.disabled = true; });
