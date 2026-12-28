@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 (2026-12-28)
+
+- Yuran bulanan diganti dengan yuran tahunan: Guru RM200, AKP RM180, boleh diubah di Tetapan
+- Guru memilih sendiri jumlah bayaran, dan pelayan menolak jumlah yang melebihi baki
+- Kad yuran baharu: baki, rekod bayaran dan cop Lunas
+- Kumpulan Guru atau AKP bagi setiap nama
+- Hantaran semula selepas sambungan terputus tidak lagi direkod dua kali
+
 ## 1.0.0 (2026-12-28)
 
 - Dashboard guru: kad 12 bulan, bayar beberapa bulan atau setahun, QR, salin nombor akaun, muat naik resit, sejarah dan resit ringkas PNG

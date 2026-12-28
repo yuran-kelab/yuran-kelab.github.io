@@ -25,7 +25,7 @@
 
 ## Auth and Access Model
 
-- Guru memilih nama tanpa kata laluan. Pelayan hanya memulangkan bulan, jumlah, tarikh, status dan sebab penolakan.
+- Guru memilih nama tanpa kata laluan. Pelayan hanya memulangkan kumpulan, yuran, jumlah, tarikh, status dan sebab penolakan.
 - Admin log masuk dengan emel dan kata laluan. Kata laluan ditetapkan melalui kod yang dihantar ke emel admin.
 - Hanya sesi admin boleh membuka resit bank, mengesahkan, menolak dan mengubah tetapan.
 
@@ -41,8 +41,8 @@ Global skills used here (not committed): context-kit, antislop, antislop-ui
 
 ## Invariants
 
-1. Jumlah sepatutnya dikira oleh pelayan (bilangan bulan × kadar semasa), bukan diterima dari pelayar
-2. Satu bulan bagi seorang guru hanya boleh ada satu bayaran yang menunggu atau disahkan
+1. Yuran dan baki dikira oleh pelayan mengikut kumpulan dan tahun, bukan diterima dari pelayar
+2. Bayaran baharu tidak boleh melebihi yuran tolak bayaran yang menunggu dan disahkan
 3. Bayaran hanya menjadi Disahkan melalui sesi admin
 4. Pautan atau ID fail resit tidak pernah dihantar kepada guru
 5. Repo tidak mengandungi nama guru, resit, nombor akaun atau kata laluan

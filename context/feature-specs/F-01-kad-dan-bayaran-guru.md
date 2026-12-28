@@ -9,30 +9,31 @@ Guru melihat yurannya, membayar melalui bank dan menghantar bukti tanpa menghubu
 
 ## Acceptance Criteria
 
-- **AC-1**: Guru memilih nama dan nampak 12 bulan dengan status Belum bayar, Menunggu, Disahkan atau Ditolak
-- **AC-2**: Jumlah ialah bilangan bulan × kadar, dan pelayan mengiranya sendiri
-- **AC-3**: Bulan yang menunggu atau disahkan tidak boleh dihantar lagi
+- **AC-1**: Guru memilih nama dan nampak yuran setahun, baki dan rekod setiap bayaran dengan status Menunggu, Disahkan atau Ditolak
+- **AC-2**: Yuran ikut kumpulan (Guru RM200, AKP RM180 setahun), dan guru memilih sendiri jumlah setiap bayaran
+- **AC-3**: Pelayan menolak jumlah yang melebihi baki, termasuk bayaran yang masih menunggu
 - **AC-4**: QR boleh dimuat turun dan nombor akaun boleh disalin
 - **AC-5**: Hanya JPG, PNG atau PDF sehingga 5 MB diterima
 - **AC-6**: Admin menerima emel selepas hantaran. Kegagalan emel tidak membatalkan rekod
 - **AC-7**: Resit ringkas hanya boleh dimuat turun selepas disahkan
 - **AC-8**: Tiada skrol mendatar pada lebar 375px
+- **AC-9**: Hantaran semula permintaan yang sama tidak direkod dua kali
 
 ## Where Each Value Comes From
 
 | Shown / computed | Source |
 | --- | --- |
 | Nama guru | Tab `Guru` |
-| Kadar, bank, QR, nama kelab | Tab `Tetapan` |
-| Status bulan | Dikira daripada tab `Bayaran` |
-| Jumlah sepatutnya | Pelayan: bilangan bulan × kadar semasa |
+| Yuran, bank, QR, nama kelab | Tab `Tetapan` |
+| Baki | Dikira daripada tab `Bayaran` |
+| Kumpulan | Tab `Guru`, lajur `kumpulan` |
 | Jumlah dibayar | Diisi oleh guru |
 | Nombor resit | Pelayan, semasa admin mengesahkan |
 
 ## Decisions
 
 - **D-1** ✅ Accepted: Log masuk dengan nama sahaja, pilihan pemilik walaupun orang lain boleh melihat status bayaran
-- **D-2** ✅ Accepted: Bayar satu bulan, beberapa bulan atau setahun penuh
+- **D-2** ✅ Accepted: Yuran tahunan dibayar ansuran tanpa bulan, menggantikan yuran bulanan (pemilik, 2026-12-28)
 - **D-3** ⚠️ Assumed (2026-12-28, awaiting approval): Had 10 hantaran seorang guru dan 80 hantaran keseluruhan sehari, untuk menghalang spam
 
 ## Out of Scope
@@ -49,3 +50,4 @@ Guru melihat yurannya, membayar melalui bank dan menghantar bukti tanpa menghubu
 - AC-6 ✅ 2026-12-28: `tests/backend.test.js` dengan tiruan emel; emel sebenar belum disemak
 - AC-7 ✅ 2026-12-28: tempatan, browser
 - AC-8 ✅ 2026-12-28: tempatan, browser pada 375px
+- AC-9 ✅ 2026-12-28: `tests/backend.test.js`

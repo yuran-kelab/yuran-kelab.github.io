@@ -1,6 +1,7 @@
 import { api } from './api.js';
-import { $, BULAN, STATUS, h, kerja, mesej, rm, sediaFail, senaraiBulan, tarikh, urlFail } from './util.js';
+import { $, KUMPULAN, STATUS, h, kerja, mesej, rm, sediaFail, tarikh, urlFail } from './util.js';
 
+const MEDAN = ['kelab', 'yuran_guru', 'yuran_akp', 'mula', 'bank', 'akaun', 'pemilik', 'emel'];
 let d, langkah = 'masuk', urlResit;
 const token = () => sessionStorage.getItem('token');
 const admin = (action, data) => api(action, { ...data, token: token() });
@@ -75,25 +76,23 @@ function papar(data) {
     ? h('ul', { class: 'rekod' }, d.menunggu.map(b => barisBayaran(b, true)))
     : h('p', { class: 'kosong' }, d.guru.length
       ? 'Semua resit sudah disemak. Resit baharu akan muncul di sini dan dimaklumkan melalui emel.'
-      : ['Belum ada guru dalam sistem. ', h('a', { href: '#tetapan' }, 'Tambah nama dan isi kadar di Tetapan'), '.']));
+      : ['Belum ada guru dalam sistem. ', h('a', { href: '#tetapan' }, 'Tambah nama di Tetapan'), '.']));
   const akhir = d.tahun_kini + 1;
   $('#tahun').replaceChildren(...Array.from({ length: akhir - d.tahun_mula + 1 }, (_, i) => d.tahun_mula + i)
     .map(t => h('option', { value: t, selected: t === d.tahun }, String(t))));
-  $('#kutipan').replaceChildren(h('strong', {}, rm(d.terkutip)), ` disahkan bagi ${d.tahun}. `, h('strong', {}, rm(d.tertunggak)), ' tertunggak setakat bulan ini.');
+  $('#kutipan').replaceChildren(h('strong', {}, rm(d.terkutip)), ` disahkan bagi ${d.tahun}. `, h('strong', {}, rm(d.belum)), ' belum dikutip.');
   paparJadual();
-  for (const k of ['kelab', 'kadar', 'mula', 'bank', 'akaun', 'pemilik', 'emel']) $(`#s-${k}`).value = d.tetapan[k];
+  for (const k of MEDAN) $(`#s-${k}`).value = d.tetapan[k];
   $('#s-qr').value = '';
+  $('#nota-yuran').textContent = `Perubahan yuran berkuat kuasa mulai ${Math.max(d.tahun_kini, d.tahun_mula)}. Tahun sebelumnya tidak berubah.`;
   $('#nota-qr').textContent = d.tetapan.ada_qr ? 'QR sudah ada. Pilih gambar baharu untuk menggantikannya.' : 'Belum ada QR. JPG atau PNG.';
 }
 
 function barisBayaran(b, denganNama) {
-  const beza = b.dibayar !== b.sepatutnya;
-  const tajuk = `${senaraiBulan(b.bulan)} ${b.tahun}`;
   return h('li', {},
     h('div', {},
-      h('strong', {}, denganNama ? b.nama : tajuk),
-      h('p', { class: 'nota' }, `${denganNama ? tajuk + ', ' : ''}${rm(b.dibayar)}, dihantar ${tarikh(b.masa)}${b.no_resit ? ', resit ' + b.no_resit : ''}`),
-      beza && h('p', { class: 'ralat' }, `Jumlah sepatutnya ${rm(b.sepatutnya)}`),
+      h('strong', {}, denganNama ? b.nama : rm(b.dibayar)),
+      h('p', { class: 'nota' }, `${denganNama ? `${rm(b.dibayar)}, yuran ${b.tahun}, ` : ''}dihantar ${tarikh(b.masa)}${b.no_resit ? ', resit ' + b.no_resit : ''}`),
       b.sebab && h('p', { class: 'nota' }, `Sebab: ${b.sebab}`)),
     h('div', { class: 'hujung' },
       !denganNama && h('span', { class: `tanda ${b.status}` }, STATUS[b.status]),
@@ -102,14 +101,14 @@ function barisBayaran(b, denganNama) {
 
 function paparJadual() {
   const cari = $('#cari').value.trim().toLowerCase();
-  const lewat = $('#tertunggak').checked;
-  const g = d.guru.filter(x => x.nama.toLowerCase().includes(cari) && (!lewat || x.tertunggak));
+  const belum = $('#belum').checked;
+  const g = d.guru.filter(x => x.nama.toLowerCase().includes(cari) && (!belum || (x.aktif && x.disahkan < x.yuran)));
   $('#jadual').replaceChildren(...(g.length ? g.map(x => h('li', {},
     h('button', { type: 'button', class: 'baris-guru', onclick: () => bukaGuru(x) },
-      h('span', { class: 'nama' }, x.nama, !x.aktif && h('small', {}, ' (tidak aktif)'), x.tertunggak ? h('small', {}, ` ${x.tertunggak} bulan tertunggak`) : null),
-      h('span', { class: 'sela' }, x.bulan.map((b, i) => h('span', { class: `sel ${b.status}` },
-        h('span', { 'aria-hidden': 'true' }, BULAN[i][0]), h('span', { class: 'sr' }, `${BULAN[i]} ${STATUS[b.status]}. `)))))))
-    : [h('li', { class: 'kosong' }, d.guru.length ? 'Tiada nama yang sepadan dengan carian ini.' : 'Belum ada nama. Tambah guru dan staf di Tetapan.')]));
+      h('span', { class: 'nama' }, x.nama, h('small', {}, KUMPULAN[x.kumpulan] + (x.aktif ? '' : ', tidak aktif'))),
+      h('span', { class: 'bayaran' }, h('span', {}, `${rm(x.disahkan)} daripada ${rm(x.yuran)}`), x.menunggu ? h('small', {}, `${rm(x.menunggu)} menunggu`) : null),
+      h('span', { class: 'keadaan' }, x.disahkan >= x.yuran ? h('span', { class: 'cop' }, 'Lunas') : `Baki ${rm(x.yuran - x.disahkan)}`))))
+    : [h('li', { class: 'kosong' }, d.guru.length ? 'Tiada nama yang sepadan dengan carian ini.' : 'Belum ada nama. Tambah guru dan AKP di Tetapan.')]));
 }
 
 // ---------- Dialog ----------
@@ -124,18 +123,20 @@ function bukaGuru(g) {
   const bayaran = d.bayaran.filter(b => b.guru === g.id);
   const nama = h('input', { id: 'u-nama', value: g.nama, maxlength: 100, required: true });
   const aktif = h('input', { type: 'checkbox', checked: g.aktif });
+  const kumpulan = h('select', { id: 'u-kumpulan' }, Object.entries(KUMPULAN).map(([k, v]) => h('option', { value: k, selected: k === g.kumpulan }, v)));
   const m = h('p', { class: 'mesej', role: 'status' });
-  const simpan = h('button', { type: 'submit', class: 'kedua' }, 'Simpan nama');
+  const simpan = h('button', { type: 'submit', class: 'kedua' }, 'Simpan perubahan');
   buka(g.nama,
     bayaran.length ? h('ul', { class: 'rekod' }, bayaran.map(b => barisBayaran(b, false))) : h('p', { class: 'kosong' }, `Belum ada bayaran bagi ${d.tahun}.`),
     h('form', { onsubmit: e => {
       e.preventDefault();
       kerja(simpan, 'Menyimpan…', m, async () => {
-        papar(await admin('ubahGuru', { guru: g.id, nama: nama.value, aktif: aktif.checked, tahun: d.tahun }));
+        papar(await admin('ubahGuru', { guru: g.id, nama: nama.value, aktif: aktif.checked, kumpulan: kumpulan.value, tahun: d.tahun }));
         $('#dialog').close();
       });
     } },
     h('label', { for: 'u-nama' }, 'Nama'), nama,
+    h('label', { for: 'u-kumpulan' }, 'Kumpulan'), kumpulan,
     h('label', { class: 'semak' }, aktif, ' Aktif (nama dipaparkan kepada guru)'), simpan, m));
 }
 
@@ -150,8 +151,7 @@ async function bukaResit(b) {
   const sebab = h('input', { id: 'sebab', maxlength: 200, required: true });
   const tolak = h('button', { type: 'submit', class: 'bahaya' }, b.status === 'disahkan' ? 'Batalkan pengesahan' : 'Tolak bayaran');
   buka(b.nama,
-    h('p', {}, `${senaraiBulan(b.bulan)} ${b.tahun}, `, h('strong', {}, rm(b.dibayar))),
-    b.dibayar !== b.sepatutnya && h('p', { class: 'ralat' }, `Jumlah sepatutnya ${rm(b.sepatutnya)}`),
+    h('p', {}, `Yuran ${b.tahun}, `, h('strong', {}, rm(b.dibayar)), '. Pastikan jumlah pada resit sama.'),
     gambar,
     b.status === 'menunggu' && sah,
     b.status !== 'ditolak' && h('form', { class: 'tolak', onsubmit: e => { e.preventDefault(); hantar(tolak, 'Menolak…', 'tolak', { sebab: sebab.value }); } },
@@ -182,7 +182,7 @@ $('#borang-tetapan').onsubmit = e => {
   e.preventDefault();
   const f = e.target, m = f.querySelector('.mesej');
   kerja(f.querySelector('button'), 'Menyimpan…', m, async () => {
-    const tetapan = Object.fromEntries(['kelab', 'kadar', 'mula', 'bank', 'akaun', 'pemilik', 'emel'].map(k => [k, $(`#s-${k}`).value]));
+    const tetapan = Object.fromEntries(MEDAN.map(k => [k, $(`#s-${k}`).value]));
     const gambar = $('#s-qr').files[0];
     const qr = gambar && await sediaFail(gambar, { sisi: 1000, had: 1 });
     papar(await admin('simpanTetapan', { tetapan, qr }));
@@ -193,12 +193,12 @@ $('#borang-guru').onsubmit = e => {
   e.preventDefault();
   const f = e.target, m = f.querySelector('.mesej'), asal = d.guru.length;
   kerja(f.querySelector('button'), 'Menambah…', m, async () => {
-    papar(await admin('tambahGuru', { nama: $('#g-nama').value, tahun: d.tahun }));
+    papar(await admin('tambahGuru', { nama: $('#g-nama').value, kumpulan: $('#g-kumpulan').value, tahun: d.tahun }));
     $('#g-nama').value = '';
     mesej(m, `${d.guru.length - asal} nama ditambah.`);
   });
 };
-$('#cari').oninput = $('#tertunggak').onchange = paparJadual;
+$('#cari').oninput = $('#belum').onchange = paparJadual;
 $('#tahun').onchange = () => muat(Number($('#tahun').value));
 
 function tukarBahagian() {

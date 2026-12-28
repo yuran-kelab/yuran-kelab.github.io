@@ -13,8 +13,8 @@ Admin menyemak resit dan menentukan bayaran yang diterima.
 - **AC-2**: Lima kata laluan salah mengunci log masuk selama 15 minit
 - **AC-3**: Kata laluan ditetapkan melalui kod sekali guna yang dihantar ke emel admin
 - **AC-4**: Admin boleh membuka resit, mengesahkan, atau menolak dengan sebab
-- **AC-5**: Jumlah yang tidak sama dengan jumlah sepatutnya ditanda
-- **AC-6**: Bayaran yang ditolak membebaskan bulan itu untuk dihantar semula
+- **AC-5**: Jumlah yang diisi guru dipaparkan bersama resit untuk dibandingkan
+- **AC-6**: Bayaran yang ditolak dikembalikan kepada baki guru
 - **AC-7**: Pengesahan menghasilkan nombor resit unik
 
 ## Where Each Value Comes From

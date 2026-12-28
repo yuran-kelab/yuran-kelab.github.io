@@ -37,7 +37,7 @@ Guna akaun Google admin, kerana Sheet, resit dan emel dimiliki oleh akaun itu.
 5. Salin URL yang berakhir dengan `/exec` ke `PELAYAN` dalam `src/api.js`.
 6. Pastikan `LAMAN` dalam `Code.gs` ialah alamat GitHub Pages anda.
 7. Buka `admin.html`, tekan **Kali pertama atau lupa kata laluan**, dan tetapkan kata laluan dengan kod yang dihantar ke emel admin.
-8. Di **Tetapan**, isi nama kelab, kadar, bulan mula, akaun bank dan QR, kemudian tambah nama guru.
+8. Di **Tetapan**, isi nama kelab, yuran setahun, tahun mula, akaun bank dan QR, kemudian tambah nama mengikut kumpulan Guru atau AKP.
 
 Selepas mengubah `Code.gs`: **Deploy > Manage deployments > Edit > New version**. URL kekal sama.
 

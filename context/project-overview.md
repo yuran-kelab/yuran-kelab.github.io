@@ -6,16 +6,16 @@ Sistem catatan kutipan yuran kelab guru dan staf. Guru membayar melalui QR atau 
 
 ## Goals
 
-1. Guru nampak status 12 bulan yurannya pada satu skrin
+1. Guru nampak baki dan rekod yurannya pada satu skrin
 2. Admin nampak semua resit yang menunggu pada skrin pertama selepas log masuk
 3. Semua rekod disimpan dalam satu Google Sheet milik admin
 
 ## Core User Flow
 
 1. Guru membuka link dan memilih namanya
-2. Guru menanda bulan atau setahun penuh, dan jumlah dikira
+2. Guru memilih jumlah bayaran sehingga baki yurannya
 3. Guru memuat turun QR atau menyalin nombor akaun, kemudian membayar melalui bank
-4. Guru mengisi jumlah dibayar dan memuat naik resit
+4. Guru memuat naik resit
 5. Admin menerima emel, membuka resit, kemudian mengesahkan atau menolak
 6. Guru nampak cop Disahkan dan memuat turun resit ringkas
 
@@ -35,7 +35,7 @@ Sistem catatan kutipan yuran kelab guru dan staf. Guru membayar melalui QR atau 
 ### In Scope
 
 - Semua ciri F-01, F-02 dan F-03
-- Satu kadar bulanan yang boleh diubah oleh admin
+- Yuran tahunan bagi Guru dan AKP yang boleh diubah oleh admin
 
 ### Out of Scope
 
@@ -47,7 +47,7 @@ Sistem catatan kutipan yuran kelab guru dan staf. Guru membayar melalui QR atau 
 ## Success Criteria
 
 1. Satu bayaran bergerak dari hantaran guru hingga cop Disahkan tanpa admin menyentuh Sheet
-2. Bulan yang sama tidak boleh dibayar dua kali
+2. Jumlah bayaran tidak boleh melebihi yuran setahun
 3. Resit bank tidak boleh dibuka tanpa log masuk admin
 
 ## Workflow Depth

@@ -1,8 +1,8 @@
 import { api } from './api.js';
 import { muatTurunResit } from './resit.js';
-import { $, BULAN, STATUS, h, kerja, mesej, muatTurun, rm, sediaFail, senaraiBulan, tarikh, urlFail } from './util.js';
+import { $, KUMPULAN, STATUS, h, kerja, mesej, muatTurun, rm, sediaFail, tarikh, urlFail } from './util.js';
 
-let info, kad, permintaan = 0;
+let info, kad, idHantar, permintaan = 0;
 
 async function mula() {
   $('#cuba').hidden = true;
@@ -16,7 +16,6 @@ async function mula() {
   }
   $('#kelab').textContent = info.kelab;
   document.title = `Kad yuran ${info.kelab}`;
-  $('#kadar').textContent = info.kadar > 0 ? `${rm(info.kadar)} sebulan` : 'Belum ditetapkan oleh admin';
   const tahun = Math.max(info.tahun, info.tahun_mula);
   for (let t = info.tahun_mula; t <= info.tahun + 1; t++) $('#tahun').append(h('option', { value: t, selected: t === tahun }, String(t)));
   paparAkaun();
@@ -44,6 +43,7 @@ async function bukaKad(guru) {
   const ini = ++permintaan;
   $('#pilih').hidden = true;
   mesej($('#status'), 'Memuatkan kad yuran…');
+  mesej($('#mesej-hantar'), '');
   try {
     const k = await api('kad', { guru, tahun: Number($('#tahun').value) });
     if (ini !== permintaan) return; // tahun atau nama sudah ditukar semasa menunggu
@@ -59,38 +59,36 @@ async function bukaKad(guru) {
 
 function paparKad(guru, k) {
   kad = { ...k, guru };
+  idHantar = crypto.randomUUID();
   $('#kad').hidden = $('#tukar').hidden = false;
   $('#nama-guru').textContent = k.nama;
-  $('#bulan').replaceChildren(...k.bulan.map((b, i) => {
-    const boleh = b.status === '' || b.status === 'ditolak';
-    return h('label', { class: `bulan ${b.status}` },
-      h('input', { type: 'checkbox', value: i + 1, disabled: !boleh }),
-      h('span', { class: 'bulan-nama' }, BULAN[i]),
-      h('span', { class: b.status === 'disahkan' ? 'cop' : 'keadaan' }, STATUS[b.status]));
-  }));
-  $('#setahun').hidden = !k.bulan.some(b => b.status === '' || b.status === 'ditolak');
-  $('#fail').value = '';
-  kira();
-  $('#sejarah').replaceChildren(k.sejarah.length
-    ? h('ul', { class: 'rekod' }, k.sejarah.map(b => h('li', {},
+  $('#kumpulan').textContent = KUMPULAN[k.kumpulan];
+  $('#yuran').textContent = rm(k.yuran);
+  $('#baki').textContent = rm(k.yuran - k.disahkan);
+  $('#lunas').hidden = k.disahkan < k.yuran;
+  $('#rekod').replaceChildren(k.bayaran.length
+    ? h('ul', { class: 'rekod' }, k.bayaran.map(b => h('li', {},
       h('div', {},
-        h('strong', {}, `${senaraiBulan(b.bulan)} ${b.tahun}`),
-        h('p', { class: 'nota' }, `${rm(b.dibayar)}, dihantar ${tarikh(b.masa)}`),
+        h('strong', {}, rm(b.dibayar)),
+        h('p', { class: 'nota' }, tarikh(b.masa)),
         b.sebab && h('p', { class: 'ralat' }, `Sebab: ${b.sebab}`)),
-      b.status === 'disahkan'
-        ? h('button', { type: 'button', class: 'kedua', onclick: () => muatTurunResit(b, kad.nama, info.kelab) }, 'Muat turun resit')
-        : h('span', { class: `tanda ${b.status}` }, STATUS[b.status]))))
-    : h('p', { class: 'kosong' }, 'Belum ada bayaran. Tanda bulan pada kad untuk membuat bayaran pertama.'));
+      h('span', { class: b.status === 'disahkan' ? 'cop' : `tanda ${b.status}` }, STATUS[b.status]),
+      b.status === 'disahkan' && h('button', { type: 'button', class: 'kedua', onclick: () => muatTurunResit(b, k.nama, info.kelab) }, 'Muat turun resit'))))
+    : h('p', { class: 'kosong' }, `Belum ada bayaran bagi ${k.tahun}.`));
+  $('#medan-bayar').hidden = !k.baki;
+  $('#tiada-baki').hidden = !!k.baki;
+  $('#tiada-baki').textContent = k.menunggu ? `Bayaran ${rm(k.menunggu)} sedang menunggu pengesahan admin. Tiada baki lain bagi ${k.tahun}.` : `Yuran ${k.tahun} sudah lunas. Terima kasih.`;
+  $('#nota-jumlah').textContent = `Boleh bayar sedikit demi sedikit. Had sekarang ${rm(k.baki)}${k.menunggu ? `, kerana ${rm(k.menunggu)} sedang menunggu pengesahan` : ''}.`;
+  $('#dibayar').max = k.baki;
+  $('#pilihan').replaceChildren(...[...[20, 50, 100].filter(n => n < k.baki).map(n => [n, `RM${n}`]), [k.baki, `Semua baki ${rm(k.baki)}`]]
+    .map(([n, teks]) => h('button', { type: 'button', class: 'kedua', value: n, onclick: () => { $('#dibayar').value = n.toFixed(2); tandaPilihan(); } }, teks)));
+  $('#fail').value = $('#dibayar').value = '';
+  tandaPilihan();
 }
 
-const ditanda = () => [...document.querySelectorAll('#bulan input:checked')].map(i => Number(i.value));
-
-function kira() {
-  const b = ditanda();
-  const jumlah = b.length * info.kadar;
-  $('#ringkasan').textContent = b.length ? `${b.length} bulan × ${rm(info.kadar)}` : 'Belum ada bulan ditanda';
-  $('#jumlah').textContent = rm(jumlah);
-  $('#dibayar').value = b.length ? jumlah.toFixed(2) : '';
+function tandaPilihan() {
+  const n = Number($('#dibayar').value);
+  document.querySelectorAll('#pilihan button').forEach(b => b.setAttribute('aria-pressed', Number(b.value) === n));
 }
 
 function paparAkaun() {
@@ -123,28 +121,23 @@ $('#cuba').onclick = mula;
 $('#cari').oninput = tapisNama;
 $('#tukar').onclick = () => { permintaan++; localStorage.removeItem('guru'); paparPilih(); $('#cari').focus(); };
 $('#tahun').onchange = () => kad && bukaKad(kad.guru);
-$('#bulan').onchange = kira;
-$('#setahun').onclick = () => {
-  document.querySelectorAll('#bulan input:enabled').forEach(i => { i.checked = true; });
-  kira();
-};
+$('#dibayar').oninput = tandaPilihan;
 $('#borang').onsubmit = e => {
   e.preventDefault();
   const m = $('#mesej-hantar');
-  const bulan = ditanda();
   const dibayar = Number($('#dibayar').value);
   const fail = $('#fail').files[0];
-  const kurang = !bulan.length ? ['Tanda sekurang-kurangnya satu bulan pada kad.', $('#bulan input:enabled')]
-    : !(dibayar > 0) ? ['Isi jumlah yang telah dibayar.', $('#dibayar')]
+  const kurang = !(dibayar > 0) ? ['Pilih atau isi jumlah bayaran.', $('#dibayar')]
+    : dibayar > kad.baki ? [`Jumlah melebihi had ${rm(kad.baki)}.`, $('#dibayar')]
       : !fail ? ['Pilih gambar atau PDF resit bank.', $('#fail')] : null;
-  if (kurang) { mesej(m, kurang[0], true); kurang[1]?.focus(); return; }
+  if (kurang) { mesej(m, kurang[0], true); kurang[1].focus(); return; }
   const { guru, tahun } = kad;
   const kunci = [$('#tukar'), $('#tahun')];
   kunci.forEach(x => { x.disabled = true; });
   kerja($('#hantar'), 'Menghantar resit…', m, async () => {
-    const k = await api('bayar', { guru, tahun, bulan, dibayar, fail: await sediaFail(fail) });
+    const k = await api('bayar', { id: idHantar, guru, tahun, dibayar, fail: await sediaFail(fail) });
     paparKad(guru, k);
-    mesej(m, 'Resit sudah dihantar. Admin akan menyemaknya, dan cop Disahkan akan muncul pada kad.');
+    mesej(m, 'Resit sudah dihantar. Cop Disahkan akan muncul pada kad selepas admin menyemaknya.');
   }).finally(() => kunci.forEach(x => { x.disabled = false; }));
 };
 mula();

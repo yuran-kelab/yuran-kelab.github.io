@@ -1,13 +1,9 @@
-export const BULAN = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
-export const STATUS = { '': 'Belum bayar', menunggu: 'Menunggu', disahkan: 'Disahkan', ditolak: 'Ditolak', tiada: 'Tidak dikenakan' };
+const BULAN = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+export const STATUS = { menunggu: 'Menunggu', disahkan: 'Disahkan', ditolak: 'Ditolak' };
+export const KUMPULAN = { guru: 'Guru', akp: 'AKP' };
 
 export const $ = s => document.querySelector(s);
 export const rm = n => 'RM' + Number(n).toLocaleString('ms-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-export const senaraiBulan = b => {
-  if (b.length === 12) return 'Setahun penuh';
-  if (b.length > 2 && b.at(-1) - b[0] === b.length - 1) return `${BULAN[b[0] - 1]} hingga ${BULAN[b.at(-1) - 1]}`;
-  return b.map(m => BULAN[m - 1]).join(', ');
-};
 export const tarikh = s => {
   const [t, b, h] = s.slice(0, 10).split('-').map(Number);
   return `${h} ${BULAN[b - 1]} ${t}`;

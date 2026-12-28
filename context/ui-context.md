@@ -52,7 +52,7 @@ Tiada. Dialog dipisahkan oleh latar yang digelapkan.
 | Component | Default | Hover | Focus | Disabled | Error |
 | --- | --- | --- | --- | --- | --- |
 | Butang utama | Latar accent, teks putih | Lebih gelap | Garis 3px | Kelabu, `not-allowed` | Mesej di bawah borang |
-| Petak bulan | Garis sempadan, nama bulan | Latar putih | Garis 3px | Tidak boleh ditanda | Teks Ditolak |
+| Pilihan jumlah | Garis sempadan | Latar hijau muda | Garis fokus 3px | Tidak dipaparkan jika tiada baki | Mesej di bawah borang |
 
 ## Component Library
 

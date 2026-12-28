@@ -1,4 +1,4 @@
-import { muatTurun, rm, senaraiBulan, tarikh } from './util.js';
+import { muatTurun, rm, tarikh } from './util.js';
 
 function balut(x, teks, lebar) {
   const baris = [];
@@ -19,7 +19,7 @@ export async function muatTurunResit(b, nama, kelab) {
   const badan = '30px "Public Sans", sans-serif';
   x.font = badan;
   const isi = [
-    ['Nama', nama], ['Bulan', `${senaraiBulan(b.bulan)} ${b.tahun}`], ['Jumlah', rm(b.dibayar)],
+    ['Nama', nama], ['Bayaran', `Yuran kelab ${b.tahun}`], ['Jumlah', rm(b.dibayar)],
     ['Dihantar', tarikh(b.masa)], ['Disahkan', tarikh(b.disemak)],
   ].map(([l, v]) => [l, balut(x, v, 600)]);
   const tajuk = (x.font = '700 48px "Archivo Narrow", sans-serif', balut(x, kelab, 860));

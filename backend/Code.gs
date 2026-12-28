@@ -3,13 +3,13 @@
 const LAMAN = 'https://yuran-kelab.github.io/';
 const ZON = 'Asia/Kuala_Lumpur';
 const LAJUR = {
-  Guru: ['id', 'nama', 'aktif'],
+  Guru: ['id', 'nama', 'aktif', 'kumpulan'],
   // Lajur baharu ditambah di hujung sahaja supaya data lama kekal betul
-  Bayaran: ['id', 'masa', 'guru', 'tahun', 'bulan', 'kadar', 'sepatutnya', 'dibayar', 'status', 'fail', 'sebab', 'disemak', 'no_resit'],
+  Bayaran: ['id', 'masa', 'guru', 'tahun', 'dibayar', 'status', 'fail', 'sebab', 'disemak', 'no_resit'],
   Tetapan: ['kunci', 'nilai'],
 };
-const KUNCI_TETAPAN = ['kelab', 'kadar', 'bank', 'akaun', 'pemilik', 'emel', 'mula'];
-const BULAN = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+const KUNCI_TETAPAN = ['kelab', 'bank', 'akaun', 'pemilik', 'emel'];
+const YURAN_ASAL = { guru: 200, akp: 180 }; // RM setahun bagi setiap kumpulan
 const HAD_FAIL = 5 * 1024 * 1024;
 const HAD_GURU = 10; // hantaran seorang guru sehari
 const HAD_SEMUA = 80; // hantaran semua guru sehari; akaun Gmail biasa boleh hantar 100 emel sehari
@@ -31,7 +31,8 @@ function setup() {
   if (!props.getProperty('ADMIN_EMEL')) props.setProperty('ADMIN_EMEL', Session.getEffectiveUser().getEmail().toLowerCase());
   if (!props.getProperty('FOLDER')) props.setProperty('FOLDER', DriveApp.createFolder('Yuran Kelab - Resit').getId());
   const t = tetapan_();
-  const asal = { kelab: 'Kelab Guru dan Staf', kadar: '0', emel: props.getProperty('ADMIN_EMEL'), mula: kini_('yyyy-MM') };
+  const asal = { kelab: 'Kelab Guru dan Staf', emel: props.getProperty('ADMIN_EMEL'), mula: kini_('yyyy') };
+  Object.keys(YURAN_ASAL).forEach(k => { asal['yuran_' + k + '_' + mulaTahun_(t.mula ? t : asal)] = YURAN_ASAL[k]; });
   Object.keys(asal).forEach(k => { if (!(k in t)) setTetapan_(k, asal[k]); });
 }
 
@@ -84,15 +85,28 @@ function teks_(v, had) {
   return String(v == null ? '' : v).replace(/\s+/g, ' ').replace(/^[\s=+\-@]+/, '').trim().slice(0, had || 120);
 }
 
+function bulat_(n) {
+  return Math.round(n * 100) / 100;
+}
+
+function mulaTahun_(t) {
+  return Number(t.mula.slice(0, 4));
+}
+
+function kumpulan_(v) {
+  if (!Object.prototype.hasOwnProperty.call(YURAN_ASAL, v)) throw tolak_('Kumpulan tidak sah');
+  return v;
+}
+
 function wang_(v) {
-  const n = Math.round(Number(v) * 100) / 100;
+  const n = bulat_(Number(v));
   if (!isFinite(n) || n < 0 || n > 100000) throw tolak_('Jumlah tidak sah');
   return n;
 }
 
 function tahun_(v, t) {
   const n = Number(v);
-  if (!Number.isInteger(n) || n < Number(t.mula.slice(0, 4)) || n > Number(kini_('yyyy')) + 1) throw tolak_('Tahun tidak sah');
+  if (!Number.isInteger(n) || n < mulaTahun_(t) || n > Number(kini_('yyyy')) + 1) throw tolak_('Tahun tidak sah');
   return n;
 }
 
@@ -122,26 +136,25 @@ function bacaFail_(id) {
 
 // ---------- Peraturan yuran ----------
 
-function bulanBayaran_(b) {
-  return b.bulan.split(',').map(Number);
+// Yuran disimpan ikut tahun ia mula berkuat kuasa supaya perubahan tidak menjejaskan tahun lepas
+function yuran_(t, kumpulan, tahun) {
+  for (let y = tahun; y >= 2000; y--) {
+    const v = t['yuran_' + kumpulan + '_' + y];
+    if (v) return Number(v);
+  }
+  return 0;
 }
 
-// Status 12 bulan: '' belum bayar, tiada = sebelum kutipan bermula
-function statusBulan_(bayaran, guru, tahun, t) {
-  const hasil = BULAN.map((_, i) => ({ status: tahun + '-' + ('0' + (i + 1)).slice(-2) < t.mula ? 'tiada' : '' }));
-  bayaran.filter(b => b.guru === guru && b.tahun === String(tahun)).forEach(b => {
-    bulanBayaran_(b).forEach(m => {
-      const kini = hasil[m - 1].status;
-      if (b.status === 'ditolak' && (kini === 'menunggu' || kini === 'disahkan')) return;
-      hasil[m - 1] = { status: b.status, tarikh: (b.disemak || b.masa).slice(0, 10) };
-    });
-  });
-  return hasil;
+function kira_(bayaran, g, tahun, t) {
+  const jumlah = status => bulat_(bayaran.filter(b => b.guru === g.id && b.tahun === String(tahun) && b.status === status).reduce((j, b) => j + Number(b.dibayar), 0));
+  const o = { yuran: yuran_(t, g.kumpulan || 'guru', tahun), disahkan: jumlah('disahkan'), menunggu: jumlah('menunggu') };
+  o.baki = Math.max(0, bulat_(o.yuran - o.disahkan - o.menunggu));
+  return o;
 }
 
 function untukGuru_(b) {
   return {
-    id: b.id, masa: b.masa, tahun: Number(b.tahun), bulan: bulanBayaran_(b), dibayar: Number(b.dibayar), status: b.status,
+    id: b.id, masa: b.masa, tahun: Number(b.tahun), dibayar: Number(b.dibayar), status: b.status,
     sebab: b.status === 'ditolak' ? b.sebab : '', disemak: b.disemak, no_resit: b.status === 'disahkan' ? b.no_resit : '',
   };
 }
@@ -164,8 +177,8 @@ function had_(kunci, had, saat, mesej) {
 function mula_() {
   const t = tetapan_();
   return {
-    kelab: t.kelab, kadar: Number(t.kadar), bank: t.bank || '', akaun: t.akaun || '', pemilik: t.pemilik || '', ada_qr: !!t.qr,
-    tahun: Number(kini_('yyyy')), tahun_mula: Number(t.mula.slice(0, 4)),
+    kelab: t.kelab, bank: t.bank || '', akaun: t.akaun || '', pemilik: t.pemilik || '', ada_qr: !!t.qr,
+    tahun: Number(kini_('yyyy')), tahun_mula: mulaTahun_(t),
     guru: baca_('Guru').filter(g => g.aktif === 'ya').map(g => ({ id: g.id, nama: g.nama })).sort((a, b) => a.nama.localeCompare(b.nama)),
   };
 }
@@ -180,41 +193,36 @@ function kad_(b) {
   const t = tetapan_();
   const g = guruAktif_(b.guru);
   const tahun = tahun_(b.tahun, t);
-  const semua = baca_('Bayaran').filter(r => r.guru === g.id);
-  return { nama: g.nama, tahun: tahun, bulan: statusBulan_(semua, g.id, tahun, t), sejarah: semua.map(untukGuru_).reverse() };
+  const semua = baca_('Bayaran').filter(r => r.guru === g.id && r.tahun === String(tahun));
+  return Object.assign({ nama: g.nama, kumpulan: g.kumpulan || 'guru', tahun: tahun, bayaran: semua.map(untukGuru_) }, kira_(semua, g, tahun, t));
 }
 
 function bayar_(b) {
   const t = tetapan_();
   const g = guruAktif_(b.guru);
   const tahun = tahun_(b.tahun, t);
-  const kadar = Number(t.kadar);
-  if (!(kadar > 0)) throw tolak_('Admin belum menetapkan kadar yuran');
-  const bulan = Array.isArray(b.bulan) ? b.bulan.map(Number).filter((m, i, a) => a.indexOf(m) === i).sort((x, y) => x - y) : [];
-  if (!bulan.length || bulan.some(m => !Number.isInteger(m) || m < 1 || m > 12)) throw tolak_('Sila pilih bulan');
-  const status = statusBulan_(baca_('Bayaran'), g.id, tahun, t);
-  bulan.forEach(m => {
-    const s = status[m - 1].status;
-    if (s === 'tiada') throw tolak_('Yuran ' + BULAN[m - 1] + ' ' + tahun + ' tidak dikenakan');
-    if (s === 'menunggu' || s === 'disahkan') throw tolak_('Yuran ' + BULAN[m - 1] + ' ' + tahun + ' sudah dihantar', 'berganda');
-  });
+  if (!/^[0-9a-f-]{36}$/.test(b.id)) throw tolak_('Permintaan tidak sah');
+  const semua = baca_('Bayaran');
+  const ada = semua.find(x => x.id === b.id);
+  // Telefon menghantar semula ID sama jika jawapan pertama hilang; jangan rekod dua kali
+  if (ada && ada.guru === g.id) return kad_({ guru: g.id, tahun: Number(ada.tahun) });
+  if (ada) throw tolak_('Permintaan tidak sah');
   const dibayar = wang_(b.dibayar);
   if (dibayar <= 0) throw tolak_('Sila isi jumlah yang dibayar');
+  const kira = kira_(semua, g, tahun, t);
+  if (dibayar > kira.baki) throw tolak_(kira.baki ? 'Jumlah melebihi baki yuran RM' + kira.baki.toFixed(2) : 'Tiada baki yuran bagi ' + tahun, 'lebih');
   const f = fail_(b.fail, ['image/jpeg', 'image/png', 'application/pdf'], HAD_FAIL);
   const hari = kini_('yyyy-MM-dd');
   had_('h:' + hari + ':' + g.id, HAD_GURU, SESI, 'Terlalu banyak hantaran hari ini. Hubungi admin');
   had_('h:' + hari, HAD_SEMUA, SESI, 'Sistem menerima terlalu banyak hantaran hari ini. Cuba lagi esok');
-  const r = {
-    id: Utilities.getUuid(), masa: kini_(), guru: g.id, tahun: tahun, bulan: bulan.join(','), kadar: kadar,
-    sepatutnya: wang_(kadar * bulan.length), dibayar: dibayar, status: 'menunggu',
-  };
+  const r = { id: b.id, masa: kini_(), guru: g.id, tahun: tahun, dibayar: dibayar, status: 'menunggu' };
   r.fail = simpanFail_(f, tahun + ' ' + g.nama + ' ' + r.id.slice(0, 8));
   tulis_('Bayaran', r);
   try {
     MailApp.sendEmail({
       to: t.emel, subject: 'Resit yuran baharu: ' + g.nama, name: t.kelab,
-      body: g.nama + ' telah memuat naik resit yuran.\n\nBulan: ' + bulan.map(m => BULAN[m - 1]).join(', ') + ' ' + tahun +
-        '\nJumlah dibayar: RM' + dibayar.toFixed(2) + (dibayar !== r.sepatutnya ? ' (sepatutnya RM' + r.sepatutnya.toFixed(2) + ')' : '') +
+      body: g.nama + ' telah memuat naik resit yuran ' + tahun + '.\n\nJumlah dibayar: RM' + dibayar.toFixed(2) +
+        '\nBaki selepas bayaran ini: RM' + bulat_(kira.baki - dibayar).toFixed(2) + ' daripada RM' + kira.yuran.toFixed(2) +
         '\n\nSemak dan sahkan: ' + LAMAN + 'admin.html',
     });
   } catch (e) {
@@ -290,25 +298,29 @@ function setKata_(b) {
 
 function data_(b) {
   const t = tetapan_();
-  const tahun = tahun_(b.tahun || Math.max(Number(kini_('yyyy')), Number(t.mula.slice(0, 4))), t);
+  const tahun = tahun_(b.tahun || Math.max(Number(kini_('yyyy')), mulaTahun_(t)), t);
   const guru = baca_('Guru');
   const semua = baca_('Bayaran');
   const nama = guru.reduce((o, g) => { o[g.id] = g.nama; return o; }, {});
-  const bulanIni = kini_('yyyy-MM');
-  const papar = r => Object.assign(untukGuru_(r), { guru: r.guru, nama: nama[r.guru] || '(tiada dalam senarai)', sepatutnya: Number(r.sepatutnya) });
-  const senarai = guru.map(g => {
-    const bulan = statusBulan_(semua, g.id, tahun, t);
-    const lewat = bulan.filter((x, i) => (x.status === '' || x.status === 'ditolak') && tahun + '-' + ('0' + (i + 1)).slice(-2) <= bulanIni).length;
-    return { id: g.id, nama: g.nama, aktif: g.aktif === 'ya', bulan: bulan, tertunggak: g.aktif === 'ya' ? lewat : 0 };
-  }).sort((a, c) => a.nama.localeCompare(c.nama));
+  const papar = r => Object.assign(untukGuru_(r), { guru: r.guru, nama: nama[r.guru] || '(tiada dalam senarai)' });
+  const senarai = guru.map(g => Object.assign({ id: g.id, nama: g.nama, aktif: g.aktif === 'ya', kumpulan: g.kumpulan || 'guru' }, kira_(semua, g, tahun, t)))
+    .sort((a, c) => a.nama.localeCompare(c.nama));
   return {
-    tahun: tahun, tahun_kini: Number(kini_('yyyy')), tahun_mula: Number(t.mula.slice(0, 4)), guru: senarai,
+    tahun: tahun, tahun_kini: Number(kini_('yyyy')), tahun_mula: mulaTahun_(t), guru: senarai,
     menunggu: semua.filter(r => r.status === 'menunggu').map(papar),
     bayaran: semua.filter(r => r.tahun === String(tahun)).map(papar).reverse(),
-    terkutip: wang_(semua.filter(r => r.status === 'disahkan' && r.tahun === String(tahun)).reduce((j, r) => j + Number(r.dibayar), 0)),
-    tertunggak: wang_(senarai.reduce((j, g) => j + g.tertunggak, 0) * Number(t.kadar)),
-    tetapan: Object.assign(KUNCI_TETAPAN.reduce((o, k) => { o[k] = t[k] || ''; return o; }, {}), { ada_qr: !!t.qr }),
+    terkutip: bulat_(semua.filter(r => r.status === 'disahkan' && r.tahun === String(tahun)).reduce((j, r) => j + Number(r.dibayar), 0)),
+    belum: bulat_(senarai.filter(g => g.aktif).reduce((j, g) => j + Math.max(0, g.yuran - g.disahkan), 0)),
+    tetapan: Object.assign(KUNCI_TETAPAN.reduce((o, k) => { o[k] = t[k] || ''; return o; }, {}), {
+      ada_qr: !!t.qr, mula: mulaTahun_(t),
+      yuran_guru: yuran_(t, 'guru', tahunYuran_(mulaTahun_(t))), yuran_akp: yuran_(t, 'akp', tahunYuran_(mulaTahun_(t))),
+    }),
   };
+}
+
+// Tahun yang terkesan apabila admin mengubah yuran
+function tahunYuran_(mula) {
+  return Math.max(Number(kini_('yyyy')), mula);
 }
 
 function cariBayaran_(id) {
@@ -345,6 +357,7 @@ function tolakBayaran_(b) {
 }
 
 function tambahGuru_(b) {
+  const kumpulan = kumpulan_(b.kumpulan);
   const ada = baca_('Guru').map(g => g.nama.toLowerCase());
   const baharu = String(b.nama || '').split('\n').map(n => teks_(n, 100)).filter(n => {
     const k = n.toLowerCase();
@@ -355,7 +368,7 @@ function tambahGuru_(b) {
   const sh = helai_('Guru');
   const baris = sh.getLastRow() + 1;
   if (baris + baharu.length > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), baharu.length);
-  sh.getRange(baris, 1, baharu.length, 3).setNumberFormat('@').setValues(baharu.map(n => [Utilities.getUuid().slice(0, 8), n, 'ya']));
+  sh.getRange(baris, 1, baharu.length, 4).setNumberFormat('@').setValues(baharu.map(n => [Utilities.getUuid().slice(0, 8), n, 'ya', kumpulan]));
   return data_(b);
 }
 
@@ -367,6 +380,7 @@ function ubahGuru_(b) {
   if (semua.some(r => r.id !== g.id && r.nama.toLowerCase() === nama.toLowerCase())) throw tolak_('Nama itu sudah ada');
   g.nama = nama;
   g.aktif = b.aktif ? 'ya' : 'tidak';
+  g.kumpulan = kumpulan_(b.kumpulan);
   tulis_('Guru', g);
   return data_(b);
 }
@@ -374,16 +388,19 @@ function ubahGuru_(b) {
 function simpanTetapan_(b) {
   const v = b.tetapan || {};
   const baharu = {
-    kelab: teks_(v.kelab), kadar: wang_(v.kadar), bank: teks_(v.bank), akaun: teks_(v.akaun, 40), pemilik: teks_(v.pemilik),
+    kelab: teks_(v.kelab), bank: teks_(v.bank), akaun: teks_(v.akaun, 40), pemilik: teks_(v.pemilik),
     emel: String(v.emel || '').trim(), mula: String(v.mula || ''),
   };
+  const yuran = { guru: wang_(v.yuran_guru), akp: wang_(v.yuran_akp) };
+  if (!yuran.guru || !yuran.akp) throw tolak_('Sila isi yuran setahun');
   if (!baharu.kelab) throw tolak_('Sila isi nama kelab');
   if (!/^[^\s@,;=+][^\s@,;]*@[^\s@,;]+\.[^\s@,;]+$/.test(baharu.emel)) throw tolak_('Emel tidak sah');
-  if (!/^20\d{2}-(0[1-9]|1[0-2])$/.test(baharu.mula) || Number(baharu.mula.slice(0, 4)) > Number(kini_('yyyy')) + 1) throw tolak_('Bulan mula tidak sah');
+  if (!/^20\d{2}$/.test(baharu.mula) || Number(baharu.mula) > Number(kini_('yyyy')) + 1) throw tolak_('Tahun mula tidak sah');
   const f = b.qr ? fail_(b.qr, ['image/jpeg', 'image/png'], 1024 * 1024) : null;
   Object.keys(baharu).forEach(k => setTetapan_(k, baharu[k]));
+  Object.keys(yuran).forEach(k => setTetapan_('yuran_' + k + '_' + tahunYuran_(Number(baharu.mula)), yuran[k]));
   if (f) setTetapan_('qr', simpanFail_(f, 'QR ' + kini_('yyyy-MM-dd HHmm')));
-  return data_({ tahun: Math.max(Number(kini_('yyyy')), Number(baharu.mula.slice(0, 4))) });
+  return data_({ tahun: tahunYuran_(Number(baharu.mula)) });
 }
 
 function keluar_(b) {

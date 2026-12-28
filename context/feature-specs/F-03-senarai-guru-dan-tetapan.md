@@ -9,25 +9,25 @@ Admin melihat status semua guru dan mengurus sistem tanpa membuka Sheet.
 
 ## Acceptance Criteria
 
-- **AC-1**: Semua guru dipaparkan dengan 12 bulan, jumlah terkutip dan jumlah tertunggak
-- **AC-2**: Admin boleh menambah banyak nama sekali gus, menukar nama dan menyahaktifkan guru
-- **AC-3**: Admin boleh mengubah kadar, akaun bank, QR, bulan mula dan emel notifikasi
-- **AC-4**: Perubahan kadar tidak mengubah bayaran lama
+- **AC-1**: Semua guru dan AKP dipaparkan dengan jumlah dibayar, baki, jumlah terkutip dan jumlah belum dikutip
+- **AC-2**: Admin boleh menambah banyak nama sekali gus, menukar nama, menukar kumpulan dan menyahaktifkan guru
+- **AC-3**: Admin boleh mengubah yuran setiap kumpulan, akaun bank, QR, tahun mula dan emel notifikasi
+- **AC-4**: Perubahan yuran tidak mengubah tahun sebelumnya
 
 ## Where Each Value Comes From
 
 | Shown / computed | Source |
 | --- | --- |
 | Terkutip | Jumlah dibayar bagi bayaran disahkan pada tahun itu |
-| Tertunggak | Bulan belum bayar hingga bulan semasa × kadar semasa, guru aktif sahaja |
+| Belum dikutip | Yuran tolak bayaran disahkan, guru aktif sahaja |
 
 ## Decisions
 
-- **D-1** ⚠️ Assumed (2026-12-28, awaiting approval): Bulan sebelum "Kutipan bermula" tidak dikenakan yuran
+- **D-1** ⚠️ Assumed (2026-12-28, awaiting approval): Tahun sebelum "Tahun kutipan bermula" tidak dikenakan yuran
 
 ## Out of Scope
 
-- Kadar berbeza bagi setiap kumpulan
+- Yuran khas untuk individu
 
 ## Verification
 

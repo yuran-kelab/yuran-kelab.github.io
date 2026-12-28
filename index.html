@@ -37,33 +37,34 @@
             <label class="tahun">Tahun <select id="tahun"></select></label>
           </div>
           <p class="garis-borang"><span>Nama</span> <strong id="nama-guru"></strong></p>
-          <p class="garis-borang"><span>Kadar</span> <strong id="kadar"></strong></p>
-          <fieldset>
-            <legend>Tanda bulan yang hendak dibayar</legend>
-            <div id="bulan" class="petak"></div>
-          </fieldset>
-          <button id="setahun" type="button" class="kedua">Setahun penuh</button>
+          <p class="garis-borang"><span>Kumpulan</span> <strong id="kumpulan"></strong></p>
+          <p class="garis-borang"><span>Yuran setahun</span> <strong id="yuran"></strong></p>
+          <div class="baki">
+            <p><span id="label-baki">Baki perlu dibayar</span> <strong id="baki"></strong></p>
+            <p id="lunas" class="cop besar" hidden>Lunas</p>
+          </div>
+          <h2>Rekod bayaran</h2>
+          <div id="rekod"></div>
         </section>
 
         <section class="bayar" aria-labelledby="tajuk-bayar">
-          <h2 id="tajuk-bayar">Bayar</h2>
-          <p class="jumlah"><span id="ringkasan">Belum ada bulan ditanda</span> <strong id="jumlah">RM0.00</strong></p>
+          <h2 id="tajuk-bayar">Buat bayaran</h2>
+          <p id="tiada-baki" class="kosong" hidden></p>
+          <div id="medan-bayar">
+          <label for="dibayar">Jumlah bayaran (RM)</label>
+          <div id="pilihan" class="pilihan" role="group" aria-label="Pilihan jumlah"></div>
+          <input id="dibayar" type="number" inputmode="decimal" min="0.01" step="0.01" aria-describedby="nota-jumlah">
+          <p id="nota-jumlah" class="nota"></p>
           <div id="akaun-bank"></div>
           <div id="qr"></div>
-          <label for="dibayar">Jumlah yang telah dibayar (RM)</label>
-          <input id="dibayar" type="number" inputmode="decimal" min="0.01" step="0.01">
           <label for="fail">Resit bank</label>
           <input id="fail" type="file" accept="image/jpeg,image/png,application/pdf" aria-describedby="nota-fail">
           <p id="nota-fail" class="nota">JPG, PNG atau PDF, sehingga 5 MB. Resit hanya boleh dibuka oleh admin dan digunakan untuk mengesahkan bayaran ini.</p>
           <button id="hantar" type="submit">Hantar resit</button>
+          </div>
           <p id="mesej-hantar" class="mesej" role="status"></p>
         </section>
       </form>
-
-      <section class="sejarah" aria-labelledby="tajuk-sejarah">
-        <h2 id="tajuk-sejarah">Sejarah bayaran</h2>
-        <div id="sejarah"></div>
-      </section>
     </div>
   </main>
   <footer><a href="admin.html">Log masuk admin</a></footer>

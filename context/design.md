@@ -4,7 +4,7 @@
 
 | Reference | Take | Don't take |
 | --- | --- | --- |
-| Kad yuran kertas | 12 petak bulan, garis borang, cop bersudut | Kesan kertas koyak, kotoran atau tekstur palsu |
+| Kad yuran kertas | Garis borang, ruang baki, cop bersudut | Kesan kertas koyak, kotoran atau tekstur palsu |
 
 ## Mood
 
@@ -22,7 +22,7 @@ Tiada gambar hiasan. Hanya QR dan resit sebenar.
 
 ## Layout Principles
 
-- Kad 12 bulan ialah tumpuan utama halaman guru
+- Baki pada kad yuran ialah tumpuan utama halaman guru
 - Resit yang menunggu ialah tumpuan utama halaman admin
 - Dial: ENERGY 2 / RHYTHM 2 / MOTION 1
 

@@ -1,5 +1,6 @@
 // Laman tempatan dengan data contoh dalam memori: npm run dev
 // Admin contoh: admin@contoh.test, kata laluan: kata-ujian-123
+import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
@@ -15,15 +16,17 @@ const token = logMasukAdmin(be);
 if (!process.env.KOSONG) {
   const tahun = new Date().getFullYear();
   be.post({ action: 'simpanTetapan', token, qr: { data: PNG }, tetapan: {
-    kelab: 'Kelab Contoh', kadar: 10, bank: 'Bank Contoh', akaun: '0012 3456 7890', pemilik: 'Bendahari Contoh', emel: 'admin@contoh.test', mula: `${tahun}-02`,
+    kelab: 'Kelab Contoh', yuran_guru: 200, yuran_akp: 180, bank: 'Bank Contoh', akaun: '0012 3456 7890', pemilik: 'Bendahari Contoh', emel: 'admin@contoh.test', mula: String(tahun),
   } });
-  const { guru } = be.post({ action: 'tambahGuru', token, nama: 'Guru Contoh Satu\nGuru Contoh Dua\nGuru Contoh Tiga bin Nama Yang Sangat Panjang Untuk Ujian\nStaf Contoh Empat' });
-  const bayar = (i, bulan, dibayar) => be.post({ action: 'bayar', guru: guru[i].id, tahun, bulan, dibayar, fail: { data: PNG } });
+  be.post({ action: 'tambahGuru', token, kumpulan: 'guru', nama: 'Guru Contoh Satu\nGuru Contoh Dua\nGuru Contoh Tiga bin Nama Yang Sangat Panjang Untuk Ujian' });
+  const { guru } = be.post({ action: 'tambahGuru', token, kumpulan: 'akp', nama: 'Staf Contoh Empat' });
+  const bayar = (nama, dibayar) => be.post({ action: 'bayar', id: randomUUID(), guru: guru.find(g => g.nama === nama).id, tahun, dibayar, fail: { data: PNG } });
   const semak = (action, sebab) => be.post({ action, token, sebab, id: be.post({ action: 'data', token }).menunggu.at(-1).id });
-  bayar(1, [2, 3, 4], 30); semak('sahkan');
-  bayar(1, [5], 10); semak('tolak', 'Resit tidak jelas');
-  bayar(1, [6, 7], 20);
-  bayar(0, [2], 5);
+  bayar('Guru Contoh Satu', 50); semak('sahkan');
+  bayar('Guru Contoh Satu', 30); semak('tolak', 'Resit tidak jelas');
+  bayar('Guru Contoh Satu', 20);
+  bayar('Staf Contoh Empat', 180); semak('sahkan');
+  bayar('Guru Contoh Dua', 100);
 }
 
 createServer(async (req, res) => {

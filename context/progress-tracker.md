@@ -18,13 +18,13 @@
 
 ## Open Questions
 
-- Nama penuh kelab dan kadar bulanan: admin isi di Tetapan
+- Nama penuh kelab: admin isi di Tetapan
 
 ## Open Assumptions
 
 - F-01 D-3: had hantaran harian
 - F-02 D-2: bayaran disahkan boleh ditolak semula
-- F-03 D-1: bulan sebelum kutipan bermula tidak dikenakan yuran
+- F-03 D-1: tahun sebelum kutipan bermula tidak dikenakan yuran
 
 ## Architecture Decisions
 
@@ -34,5 +34,6 @@
 
 ## Session Notes
 
+- 2026-12-28: Pemilik menukar yuran bulanan kepada yuran tahunan ansuran, Guru RM200 dan AKP RM180.
 - 2026-12-28: Pemilik meluluskan reka bentuk penuh dalam satu mesej dan membenarkan pembinaan terus.
 - 2026-12-28: Pelayan dipasang dalam akaun DELIMa admin. Akaun ini diurus oleh KPM, jadi rancang pemindahan jika pemilik bertukar.

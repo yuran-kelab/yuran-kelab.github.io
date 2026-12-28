@@ -18,7 +18,7 @@
     <p id="kelab" class="nama-kelab">Yuran Kelab</p>
     <nav id="nav" aria-label="Bahagian admin" hidden>
       <a href="#menunggu">Menunggu <span id="bil"></span></a>
-      <a href="#senarai">Semua guru</a>
+      <a href="#senarai">Guru dan AKP</a>
       <a href="#tetapan">Tetapan</a>
     </nav>
     <button id="keluar" type="button" class="pautan" hidden>Log keluar</button>
@@ -52,20 +52,14 @@
 
       <section id="senarai" aria-labelledby="t-senarai" hidden>
         <div class="kad-kepala">
-          <h1 id="t-senarai">Semua guru</h1>
+          <h1 id="t-senarai">Guru dan AKP</h1>
           <label class="tahun">Tahun <select id="tahun"></select></label>
         </div>
         <p id="kutipan" class="kutipan"></p>
         <div class="tapis">
           <div><label for="cari">Cari nama</label><input id="cari" type="search" autocomplete="off"></div>
-          <label class="semak"><input id="tertunggak" type="checkbox"> Tertunggak sahaja</label>
+          <label class="semak"><input id="belum" type="checkbox"> Belum lunas sahaja</label>
         </div>
-        <ul class="petunjuk" aria-label="Petunjuk">
-          <li><span class="sel disahkan">J</span> Disahkan</li>
-          <li><span class="sel menunggu">J</span> Menunggu</li>
-          <li><span class="sel ditolak">J</span> Ditolak</li>
-          <li><span class="sel">J</span> Belum bayar</li>
-        </ul>
         <ul id="jadual" class="jadual"></ul>
       </section>
 
@@ -75,8 +69,10 @@
           <form id="borang-tetapan">
             <h2>Yuran dan akaun</h2>
             <label for="s-kelab">Nama kelab</label><input id="s-kelab" required maxlength="120">
-            <label for="s-kadar">Kadar sebulan (RM)</label><input id="s-kadar" type="number" inputmode="decimal" min="0" step="0.01" required>
-            <label for="s-mula">Kutipan bermula (tahun-bulan)</label><input id="s-mula" type="month" pattern="20[0-9]{2}-[0-9]{2}" placeholder="2027-01" required>
+            <label for="s-yuran_guru">Yuran setahun guru (RM)</label><input id="s-yuran_guru" type="number" inputmode="decimal" min="1" step="0.01" required>
+            <label for="s-yuran_akp">Yuran setahun AKP (RM)</label><input id="s-yuran_akp" type="number" inputmode="decimal" min="1" step="0.01" required>
+            <p id="nota-yuran" class="nota"></p>
+            <label for="s-mula">Tahun kutipan bermula</label><input id="s-mula" type="number" inputmode="numeric" min="2020" max="2099" step="1" required>
             <label for="s-bank">Nama bank</label><input id="s-bank" maxlength="120">
             <label for="s-akaun">Nombor akaun</label><input id="s-akaun" inputmode="numeric" maxlength="40">
             <label for="s-pemilik">Nama pemilik akaun</label><input id="s-pemilik" maxlength="120">
@@ -87,12 +83,14 @@
             <p class="mesej" role="status"></p>
           </form>
           <form id="borang-guru">
-            <h2>Tambah guru dan staf</h2>
+            <h2>Tambah guru dan AKP</h2>
+            <label for="g-kumpulan">Kumpulan</label>
+            <select id="g-kumpulan"><option value="guru">Guru</option><option value="akp">AKP</option></select>
             <label for="g-nama">Satu nama pada setiap baris</label>
             <textarea id="g-nama" rows="10" required></textarea>
             <button type="submit">Tambah nama</button>
             <p class="mesej" role="status"></p>
-            <p class="nota">Untuk menukar nama atau menyahaktifkan guru, buka nama itu dalam Semua guru.</p>
+            <p class="nota">Untuk menukar nama, menukar kumpulan atau menyahaktifkan seseorang, buka nama itu dalam Guru dan AKP.</p>
           </form>
         </div>
       </section>
