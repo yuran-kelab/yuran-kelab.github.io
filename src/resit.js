@@ -1,4 +1,4 @@
-import { muatTurun, rm, tarikh } from './util.js?v=5';
+import { muatTurun, rm, tarikh } from './util.js?v=6';
 
 function balut(x, teks, lebar) {
   const baris = [];

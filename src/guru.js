@@ -1,6 +1,6 @@
-import { api } from './api.js?v=5';
-import { muatTurunResit } from './resit.js?v=5';
-import { $, KUMPULAN, STATUS, giliran, h, kerja, mesej, muatTurun, ringkasMula, rm, sediaFail, tarikh, urlFail } from './util.js?v=5';
+import { api } from './api.js?v=6';
+import { muatTurunResit } from './resit.js?v=6';
+import { $, KUMPULAN, STATUS, giliran, h, kerja, mesej, muatTurun, ringkasMula, rm, sediaFail, tarikh, urlFail } from './util.js?v=6';
 
 const ambilGiliran = giliran();
 let info, kad, idHantar;
@@ -49,7 +49,7 @@ function mulaPapar(data) {
 
 function paparKelab() {
   $('#kelab').textContent = info.kelab;
-  document.title = `Kad yuran ${info.kelab}`;
+  document.title = `Kad Yuran ${info.kelab}`;
 }
 
 function paparPilih() {
@@ -57,19 +57,17 @@ function paparPilih() {
   $('#pilih').hidden = false;
   $('#cari').value = '';
   $('#cari').disabled = false;
-  mesej($('#status'), '');
   tapisNama();
 }
 
 function tapisNama() {
   const cari = $('#cari').value.trim().toLowerCase();
   const sepadan = info.guru.filter(g => g.nama.toLowerCase().includes(cari));
-  $('#nama').replaceChildren(...(sepadan.length
-    ? sepadan.map(g => h('li', {}, h('button', { type: 'button', onclick: () => bukaKad(g.id) }, g.nama)))
-    : [h('li', { class: 'kosong' }, info.guru.length ? 'Tiada nama yang sepadan. Semak ejaan atau hubungi admin.' : 'Admin belum memasukkan senarai nama.')]));
+  $('#nama').replaceChildren(...sepadan.map(g => h('li', {}, h('button', { type: 'button', onclick: () => bukaKad(g.id, true) }, g.nama))));
+  mesej($('#status'), sepadan.length ? '' : info.guru.length ? 'Tiada nama yang sepadan. Semak ejaan atau hubungi admin.' : 'Admin belum memasukkan senarai nama.');
 }
 
-async function bukaKad(guru) {
+async function bukaKad(guru, dariSenarai) {
   const masih = ambilGiliran();
   $('#pilih').hidden = true;
   mesej($('#status'), 'Memuatkan kad yuran…');
@@ -82,6 +80,10 @@ async function bukaKad(guru) {
     localStorage.setItem('guru', guru);
     paparKad(guru, k);
     mesej($('#status'), '');
+    if (dariSenarai) {
+      history.pushState({ guru }, ''); // butang Back kembali ke senarai nama
+      $('#tajuk-kad').focus();
+    }
   } catch (e) {
     if (!masih()) return;
     if (kad?.guru === guru) $('#tahun').value = kad.tahun; else paparPilih();
@@ -157,7 +159,7 @@ function paparAkaun() {
     setTimeout(() => { salin.textContent = 'Salin nombor'; }, 2500);
   } }, 'Salin nombor');
   $('#akaun-bank').replaceChildren(info.akaun
-    ? h('div', { class: 'akaun' }, h('div', {}, h('strong', { id: 'no-akaun' }, info.akaun), h('p', { class: 'nota' }, [info.bank, info.pemilik].filter(Boolean).join(', '))), salin)
+    ? h('div', { class: 'akaun' }, /aeon/i.test(info.bank) && h('img', { src: 'assets/aeon.png', alt: '', width: 48, height: 48 }), h('div', {}, h('strong', { id: 'no-akaun' }, info.akaun), h('p', { class: 'nota' }, [info.bank, info.pemilik].filter(Boolean).join(', '))), salin)
     : h('p', { class: 'kosong' }, 'Admin belum memasukkan nombor akaun.'));
   if (!info.ada_qr) return;
   const nota = h('p', { class: 'mesej', role: 'status' });
@@ -173,7 +175,21 @@ function paparAkaun() {
 
 $('#cuba').onclick = mula;
 $('#cari').oninput = tapisNama;
-$('#tukar').onclick = () => { ambilGiliran(); localStorage.removeItem('guru'); paparPilih(); $('#cari').focus(); };
+function kembali() {
+  ambilGiliran();
+  paparPilih();
+  $('#cari').focus();
+}
+$('#tukar').onclick = () => {
+  localStorage.removeItem('guru');
+  if (history.state?.guru) history.back(); else kembali();
+};
+addEventListener('popstate', e => {
+  if (!info) return;
+  // Resit sedang dihantar: kekal pada kad sehingga hasilnya dipaparkan
+  if ($('#tukar').disabled) return history.pushState({ guru: kad.guru }, '');
+  if (e.state?.guru) bukaKad(e.state.guru); else kembali();
+});
 $('#tahun').onchange = () => kad && bukaKad(kad.guru);
 $('#dibayar').oninput = tandaPilihan;
 $('#fail').onchange = () => ralatMedan('fail', '');
@@ -194,6 +210,11 @@ $('#borang').onsubmit = e => {
     const k = await api('bayar', { id: idHantar, guru, tahun, dibayar, fail: await sediaFail(fail) });
     paparKad(guru, k);
     mesej(m, 'Resit sudah dihantar. Cop Disahkan akan muncul pada kad selepas admin menyemaknya.');
-  }).finally(() => kunci.forEach(x => { x.disabled = false; }));
+  }).finally(() => {
+    kunci.forEach(x => { x.disabled = false; });
+    // Kad yang dilukis semula boleh menolak mesej ke luar skrin, lalu guru menghantar resit dua kali
+    m.focus({ preventScroll: true });
+    m.scrollIntoView({ block: 'center' });
+  });
 };
 mula();

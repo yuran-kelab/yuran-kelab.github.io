@@ -48,6 +48,7 @@ export async function kerja(butang, teks, tempat, fn) {
   } finally {
     butang.disabled = false;
     butang.textContent = asal;
+    if (document.activeElement === document.body) butang.focus({ preventScroll: true }); // butang yang dikunci hilang fokus
   }
 }
 

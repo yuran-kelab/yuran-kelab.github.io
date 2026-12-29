@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;600;700&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="stylesheet" href="assets/style.css?v=6">
   <title>Admin yuran kelab</title>
-  <script type="module" src="src/admin.js?v=5"></script>
+  <script type="module" src="src/admin.js?v=6"></script>
 </head>
 <body>
   <header class="atas">
@@ -65,7 +65,7 @@
 
       <section id="senarai" aria-labelledby="t-senarai" hidden>
         <div class="kad-kepala">
-          <h1 id="t-senarai">Guru dan AKP</h1>
+          <h1 id="t-senarai" tabindex="-1">Guru dan AKP</h1>
           <label class="tahun">Tahun <select id="tahun"></select></label>
         </div>
         <div id="kutipan" class="kutipan"></div>
@@ -74,10 +74,11 @@
           <label class="semak"><input id="belum" type="checkbox"> Belum lunas sahaja</label>
         </div>
         <ul id="jadual" class="jadual"></ul>
+        <p id="tiada" class="mesej" role="status"></p>
       </section>
 
       <section id="tetapan" aria-labelledby="t-tetapan" hidden>
-        <h1 id="t-tetapan">Tetapan</h1>
+        <h1 id="t-tetapan" tabindex="-1">Tetapan</h1>
         <div class="dua-lajur">
           <form id="borang-tetapan" class="panel">
             <h2>Yuran dan akaun</h2>

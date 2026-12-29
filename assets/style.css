@@ -75,6 +75,7 @@ form > button { margin-top: 20px; }
 .mesej { margin: 12px 0; }
 .mesej:empty { margin: 0; }
 .ralat:empty { margin: 0; }
+#mesej-hantar:not(:empty) { padding: 12px 16px; border-radius: 6px; background: var(--color-gold-soft); font-weight: 600; }
 #mesej:not(:empty) { position: sticky; top: 8px; z-index: 1; margin: 0 0 16px; padding: 10px 16px; border-radius: 6px; background: var(--color-gold-soft); }
 [aria-invalid=true] { outline: 2px solid var(--color-error); }
 .ralat { color: var(--color-error); font-weight: 600; }
@@ -102,7 +103,6 @@ progress::-moz-progress-bar { background: var(--color-accent); }
 .senarai-nama { display: grid; gap: 8px; width: min(1080px, calc(100% - 32px)); margin: 24px auto 0; }
 .senarai-nama button { width: 100%; height: 100%; min-height: 52px; padding: 12px 16px; border: 1px solid var(--color-border); background: var(--color-surface); color: inherit; text-align: left; overflow-wrap: anywhere; }
 .senarai-nama button:hover { border-color: var(--color-accent); background: var(--color-gold-soft); }
-.senarai-nama .kosong { grid-column: 1 / -1; }
 
 /* Kad yuran. Jalur kuning, putih, biru datang daripada lencana sekolah */
 .kad { border-radius: 12px; overflow: hidden; background: var(--color-surface); box-shadow: 0 6px 20px rgb(79 14 20 / .16); }
@@ -130,6 +130,8 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .pilihan button { min-height: 60px; padding: 8px 10px; font: 400 1.25rem/1.2 var(--font-heading); letter-spacing: .02em; }
 button[aria-pressed=true], button[aria-pressed=true]:hover { border-color: var(--color-accent); background: var(--color-gold); color: var(--color-accent-dark); box-shadow: inset 0 0 0 2px var(--color-accent); }
 .akaun { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 16px; margin: 0 0 12px; padding: 16px; border-radius: 8px; background: var(--color-gold); }
+.akaun img { flex: none; border-radius: 8px; }
+.akaun > div { flex: 1 1 0; min-width: 170px; }
 .akaun strong { font: 400 1.625rem/1.25 var(--font-heading); letter-spacing: .04em; overflow-wrap: anywhere; }
 .akaun .nota { color: var(--color-text); }
 #qr { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
@@ -150,7 +152,7 @@ button[aria-pressed=true], button[aria-pressed=true]:hover { border-color: var(-
 
 /* Admin: guru dan AKP */
 .kutipan { padding: 20px 16px; border-radius: 12px; background: url(jalur.svg) right / 130px 100% no-repeat, var(--color-accent); color: #fff; }
-.kutipan p { max-width: calc(100% - 114px); }
+.kutipan p, .kutipan progress { max-width: calc(100% - 114px); }
 .kutipan strong { display: block; color: var(--color-gold); font: 400 2.5rem/1.2 var(--font-heading); }
 .kutipan progress, .kutipan progress::-webkit-progress-bar { background: var(--color-accent-dark); }
 .kutipan progress::-webkit-progress-value { background: var(--color-gold); }
@@ -159,7 +161,6 @@ button[aria-pressed=true], button[aria-pressed=true]:hover { border-color: var(-
 .tapis > div { flex: 1 1 240px; max-width: 400px; }
 .jadual { margin-top: 16px; border: 1px solid var(--color-border); border-radius: 10px; overflow: hidden; background: var(--color-surface); }
 .jadual li + li { border-top: 1px solid var(--color-border); }
-.jadual .kosong { padding: 16px; }
 .baris-guru { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 16px; width: 100%; padding: 14px 16px; border: 0; border-radius: 0; background: none; color: inherit; text-align: left; }
 .baris-guru:hover { background: var(--color-gold-soft); }
 .baris-guru:active { background: var(--color-gold); }

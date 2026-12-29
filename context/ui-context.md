@@ -74,7 +74,7 @@ Tiada. Elemen HTML biasa.
 
 ## Icons
 
-Tiada ikon. Butang menggunakan teks.
+Tiada ikon. Butang menggunakan teks. Pengecualian: ikon AEON Bank di sebelah nombor akaun, dipaparkan jika nama bank mengandungi "AEON" (permintaan pemilik, 2026-12-29).
 
 ## Motion
 

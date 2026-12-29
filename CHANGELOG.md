@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.3.4 (2026-12-29)
+
+- Mesej selepas menghantar resit sentiasa dibawa ke dalam skrin dan lebih menonjol
+- Admin hanya boleh mengesahkan bayaran selepas resit dimuatkan
+- Butang Back pada telefon kembali ke senarai nama
+- Fokus papan kekunci kekal selepas log masuk, membuka kad dan menghantar resit
+- Carian tanpa hasil diumumkan kepada pembaca skrin
+- Ikon AEON Bank di sebelah nombor akaun
+- Bar kutipan admin tidak lagi bertindih dengan jalur
+
+## 1.3.3 (2026-12-29)
+
+- Tajuk utama dan preview pautan ditulis "Yuran Kelab Guru dan AKP"
+
 ## 1.3.2 (2026-12-29)
 
 - Preview dengan gambar, tajuk dan keterangan apabila pautan laman guru dikongsi di WhatsApp

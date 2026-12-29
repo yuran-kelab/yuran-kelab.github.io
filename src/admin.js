@@ -1,5 +1,5 @@
-import { api } from './api.js?v=5';
-import { $, KUMPULAN, STATUS, giliran, h, kerja, mesej, rm, sediaFail, tarikh, urlFail } from './util.js?v=5';
+import { api } from './api.js?v=6';
+import { $, KUMPULAN, STATUS, giliran, h, kerja, mesej, rm, sediaFail, tarikh, urlFail } from './util.js?v=6';
 
 const MEDAN = ['kelab', 'yuran_guru', 'yuran_akp', 'mula', 'bank', 'akaun', 'pemilik', 'emel'];
 let d, langkah = 'masuk', urlResit;
@@ -46,7 +46,7 @@ $('#borang-masuk').onsubmit = e => {
     }
     const r = await api(langkah === 'kod' ? 'setKata' : 'login', { emel, kata, kod: $('#kod').value });
     sessionStorage.setItem('token', r.token);
-    selepas = () => { $('#kata').value = ''; muat(); };
+    selepas = async () => { $('#kata').value = ''; await muat(); $('#panel > section:not([hidden]) h1').focus(); };
   }).then(() => selepas?.());
 };
 $('#keluar').onclick = () => { admin('keluar').catch(() => {}); keluar(); };
@@ -128,12 +128,13 @@ function paparJadual() {
   const cari = $('#cari').value.trim().toLowerCase();
   const belum = $('#belum').checked;
   const g = d.guru.filter(x => x.nama.toLowerCase().includes(cari) && (!belum || (x.aktif && !x.lunas)));
-  $('#jadual').replaceChildren(...(g.length ? g.map(x => h('li', {},
+  $('#jadual').hidden = !g.length;
+  mesej($('#tiada'), g.length ? '' : d.guru.length ? 'Tiada nama yang sepadan dengan carian ini.' : 'Belum ada nama. Tambah guru dan AKP di Tetapan.');
+  $('#jadual').replaceChildren(...g.map(x => h('li', {},
     h('button', { type: 'button', class: 'baris-guru', 'data-id': x.id, onclick: () => bukaGuru(x) },
       h('span', { class: 'nama' }, x.nama, h('small', {}, KUMPULAN[x.kumpulan] + (x.aktif ? '' : ', tidak aktif'))),
       h('span', { class: 'bayaran' }, h('span', {}, `${rm(x.disahkan)} daripada ${rm(x.yuran)}`), h('progress', { max: x.yuran, value: x.disahkan, 'aria-hidden': 'true' }), x.menunggu ? h('small', {}, `${rm(x.menunggu)} menunggu`) : null, x.lebihan ? h('small', {}, `Lebih ${rm(x.lebihan)}`) : null),
-      h('span', { class: 'keadaan' }, x.lunas ? h('span', { class: 'cop' }, 'Lunas') : `Baki ${rm(x.belum)}`))))
-    : [h('li', { class: 'kosong' }, d.guru.length ? 'Tiada nama yang sepadan dengan carian ini.' : 'Belum ada nama. Tambah guru dan AKP di Tetapan.')]));
+      h('span', { class: 'keadaan' }, x.lunas ? h('span', { class: 'cop' }, 'Lunas') : `Baki ${rm(x.belum)}`)))));
 }
 
 // ---------- Dialog ----------
@@ -180,7 +181,8 @@ async function bukaResit(b) {
     await ubah(action, { id: b.id, ...data });
     siap(`Bayaran ${rm(b.dibayar)} daripada ${b.nama} sudah ${hasil}.`, b.id, b.guru);
   });
-  const sah = h('button', { type: 'button', onclick: () => hantar(sah, 'Mengesahkan…', 'disahkan', 'sahkan') }, `Sahkan ${rm(b.dibayar)}`);
+  // Dikunci sehingga resit dimuatkan supaya bayaran tidak disahkan tanpa dilihat
+  const sah = h('button', { type: 'button', disabled: true, onclick: () => hantar(sah, 'Mengesahkan…', 'disahkan', 'sahkan') }, `Sahkan ${rm(b.dibayar)}`);
   const sebab = h('input', { id: 'sebab', maxlength: 200, required: true });
   const tolak = h('button', { type: 'submit', class: 'bahaya' }, b.status === 'disahkan' ? 'Batalkan pengesahan' : 'Tolak bayaran');
   buka(b.nama,
@@ -195,7 +197,9 @@ async function bukaResit(b) {
     if (!gambar.isConnected) return;
     urlResit = urlFail(resit);
     const pautan = h('a', { href: urlResit, target: '_blank', rel: 'noopener' }, 'Buka resit dalam tab baharu');
-    gambar.replaceChildren(...(resit.jenis === 'application/pdf' ? [] : [h('img', { src: urlResit, alt: `Resit bank ${b.nama}` })]), pautan);
+    const pdf = resit.jenis === 'application/pdf';
+    gambar.replaceChildren(...(pdf ? [] : [h('img', { src: urlResit, alt: `Resit bank ${b.nama}`, onload: () => { sah.disabled = false; } })]), pautan);
+    if (pdf) sah.disabled = false;
   } catch (e) {
     gambar.replaceChildren(h('p', { class: 'ralat' }, e.message), h('button', { type: 'button', class: 'kedua', onclick: () => bukaResit(b) }, 'Muat semula resit'));
   }
@@ -203,6 +207,7 @@ async function bukaResit(b) {
 
 $('#d-tutup').onclick = () => $('#dialog').close();
 $('#dialog').onclose = () => {
+  if ($('#dialog').open) return; // sudah dibuka semula sebelum peristiwa ini tiba
   if (urlResit) URL.revokeObjectURL(urlResit);
   urlResit = null;
   $('#d-isi').replaceChildren();
