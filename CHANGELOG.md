@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2 (2026-12-29)
+
+- Preview dengan gambar, tajuk dan keterangan apabila pautan laman guru dikongsi di WhatsApp
+
 ## 1.3.1 (2026-12-29)
 
 - Senarai nama terus muncul selepas kali pertama kerana disimpan pada telefon, dan dikemas kini di belakang tabir

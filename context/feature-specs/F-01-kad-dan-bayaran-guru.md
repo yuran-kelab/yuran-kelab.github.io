@@ -18,6 +18,7 @@ Guru melihat yurannya, membayar melalui bank dan menghantar bukti tanpa menghubu
 - **AC-7**: Resit ringkas hanya boleh dimuat turun selepas disahkan
 - **AC-8**: Tiada skrol mendatar pada lebar 375px
 - **AC-9**: Hantaran semula permintaan yang sama tidak direkod dua kali
+- **AC-10**: Pautan laman guru yang dikongsi di WhatsApp memaparkan gambar, tajuk dan keterangan (permintaan pemilik, 2026-12-29)
 
 ## Where Each Value Comes From
 
@@ -51,3 +52,4 @@ Guru melihat yurannya, membayar melalui bank dan menghantar bukti tanpa menghubu
 - AC-7 ✅ 2026-12-29: laman sebenar
 - AC-8 ✅ 2026-12-28: tempatan, browser pada 375px
 - AC-9 ✅ 2026-12-28: `tests/backend.test.js`
+- AC-10 ⬜ tag dan gambar diuji dalam `tests/laman.test.js`; WhatsApp sebenar belum disemak

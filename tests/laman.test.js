@@ -40,3 +40,12 @@ test('manifest PWA: dibenarkan oleh CSP, laman mula dan ikon wujud pada saiz seb
     }
   }
 });
+
+test('F-01 AC-10: preview pautan guna alamat penuh dan gambar bawah 300 KB', () => {
+  const isi = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const og = k => isi.match(new RegExp(`property="og:${k}" content="([^"]+)"`))?.[1];
+  assert.ok(og('title') && og('description'));
+  assert.ok(og('image').startsWith(og('url')));
+  const gambar = readFileSync(new URL(`../${og('image').slice(og('url').length)}`, import.meta.url));
+  assert.ok(gambar.length < 300 * 1024); // gambar besar tidak dipaparkan oleh WhatsApp
+});
