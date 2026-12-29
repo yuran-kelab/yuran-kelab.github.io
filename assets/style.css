@@ -195,9 +195,27 @@ dialog::backdrop { background: rgb(36 6 10 / .7); }
   main > .penuh { margin-top: -40px; }
   .wira { padding: 64px 0 72px; }
 }
+@property --isi { syntax: "<number>"; inherits: true; initial-value: 1; }
 @media (prefers-reduced-motion: no-preference) {
-  button, .atas nav a { transition: background-color .15s, border-color .15s; }
+  button, .atas nav a { transition: background-color .15s, border-color .15s, transform .15s; }
+  button:active { transform: scale(.98); }
+  /* Bahagian naik perlahan apabila dipaparkan */
+  .wira > div > *, .kad, .bayar, .sempit, #panel > section, #mesej-hantar:not(:empty), dialog[open] { animation: naik .4s cubic-bezier(.2, .7, .2, 1) backwards; }
+  /* Pada senarai, bukan setiap nama, supaya tidak berkelip semasa menaip carian */
+  .senarai-nama:not(:empty) { animation: naik .4s .15s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .wira > div > :nth-child(2) { animation-delay: .06s; }
+  .wira > div > :nth-child(n + 3) { animation-delay: .12s; }
+  .bayar { animation-delay: .08s; }
+  dialog[open] { animation-duration: .25s; }
+  dialog[open]::backdrop { animation: pudar .25s; }
+  @keyframes naik { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes pudar { from { opacity: 0; } }
+  /* @keyframes tidak sampai ke pseudo dalam <progress>, jadi nilainya digerakkan pada induk dan diwarisi */
+  :is(.kad, .kutipan) progress { animation: isi .7s .25s ease-out backwards; }
+  :is(.kad, .kutipan) progress::-webkit-progress-value { transform: scaleX(var(--isi, 1)); transform-origin: left; }
+  :is(.kad, .kutipan) progress::-moz-progress-bar { transform: scaleX(var(--isi, 1)); transform-origin: left; }
+  @keyframes isi { from { --isi: 0; } }
   /* Cop dihentak sekali apabila kad dibuka, menarik mata kepada bayaran yang sudah sah */
-  .kad .cop { animation: hentak .28s .1s ease-out backwards; }
+  .kad .cop { animation: hentak .28s .35s ease-out backwards; }
   @keyframes hentak { from { opacity: 0; transform: rotate(-7deg) scale(1.7); } }
 }

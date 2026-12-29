@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.5 (2026-12-29)
+
+- Animasi ringan apabila halaman, kad, dialog dan mesej dipaparkan, serta bar kemajuan yang mengisi. CSS sahaja, dan dimatikan jika telefon ditetapkan kepada kurang gerakan
+
 ## 1.3.4 (2026-12-29)
 
 - Mesej selepas menghantar resit sentiasa dibawa ke dalam skrin dan lebih menonjol

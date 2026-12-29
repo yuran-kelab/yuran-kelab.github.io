@@ -1,5 +1,5 @@
-import { api } from './api.js?v=6';
-import { $, KUMPULAN, STATUS, giliran, h, kerja, mesej, rm, sediaFail, tarikh, urlFail } from './util.js?v=6';
+import { api } from './api.js?v=7';
+import { $, KUMPULAN, STATUS, giliran, h, kerja, mesej, rm, sediaFail, tarikh, urlFail } from './util.js?v=7';
 
 const MEDAN = ['kelab', 'yuran_guru', 'yuran_akp', 'mula', 'bank', 'akaun', 'pemilik', 'emel'];
 let d, langkah = 'masuk', urlResit;

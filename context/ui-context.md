@@ -78,7 +78,12 @@ Tiada ikon. Butang menggunakan teks. Pengecualian: ikon AEON Bank di sebelah nom
 
 ## Motion
 
-Perubahan warna semasa hover, dan cop dihentak sekali apabila kad dibuka. Dimatikan oleh `prefers-reduced-motion`.
+CSS sahaja, dalam satu blok di hujung `assets/style.css`. Hanya `transform` dan `opacity` digerakkan, setiap satu sekali apabila dipaparkan. Semuanya dimatikan oleh `prefers-reduced-motion`.
+
+- Tajuk utama, senarai nama, kad, borang, bahagian admin, dialog dan mesej hantaran naik 14px dalam 0.25 hingga 0.4 saat
+- Bar kemajuan pada kad dan kutipan mengisi dari kiri
+- Cop dihentak selepas kad muncul
+- Butang mengecil sedikit semasa ditekan, dan warnanya berubah semasa hover
 
 ## Design System Page
 
