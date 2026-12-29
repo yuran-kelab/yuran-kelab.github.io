@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 (2026-12-29)
+
+- Laman guru dan admin boleh dipasang sebagai aplikasi berasingan pada telefon dan komputer
+
 ## 1.2.1 (2026-12-29)
 
 - Borang bayaran dikunci semasa kad tahun lain dimuatkan, supaya bayaran tidak masuk ke tahun yang salah

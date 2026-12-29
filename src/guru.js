@@ -1,6 +1,6 @@
-import { api } from './api.js?v=3';
-import { muatTurunResit } from './resit.js?v=3';
-import { $, KUMPULAN, STATUS, giliran, h, kerja, mesej, muatTurun, rm, sediaFail, tarikh, urlFail } from './util.js?v=3';
+import { api } from './api.js?v=4';
+import { muatTurunResit } from './resit.js?v=4';
+import { $, KUMPULAN, STATUS, giliran, h, kerja, mesej, muatTurun, rm, sediaFail, tarikh, urlFail } from './util.js?v=4';
 
 const ambilGiliran = giliran();
 let info, kad, idHantar;

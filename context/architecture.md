@@ -4,7 +4,7 @@
 
 | Layer | Technology | Used for |
 | --- | --- | --- |
-| Laman | HTML, CSS, JavaScript (ES modules), GitHub Pages | Dashboard guru dan admin, tanpa langkah binaan |
+| Laman | HTML, CSS, JavaScript (ES modules), GitHub Pages | Dashboard guru dan admin, tanpa langkah binaan. Boleh dipasang (manifest, tiada service worker) |
 | Pelayan | Google Apps Script (web app) | Semua peraturan, pengiraan dan kawalan akses |
 | Database | Google Sheet | Guru, bayaran dan tetapan |
 | Fail | Folder Google Drive peribadi | Resit bank dan gambar QR |

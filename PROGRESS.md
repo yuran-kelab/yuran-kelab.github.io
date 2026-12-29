@@ -16,9 +16,11 @@ Kemas kini: 2026-12-29
 - Admin menetapkan kata laluan, akaun bank dan QR. Kutipan bermula 2027
 - Rupa baharu mengikut identiti sekolah (1.2.0)
 - Audit UI: 9 masalah dibaiki (1.2.1)
+- Laman boleh dipasang sebagai aplikasi (1.3.0)
 
 ## Belum
 
+- [ ] Uji pemasangan aplikasi pada Android dan iPhone
 - [ ] Uji salin nombor akaun dan imbas QR dari telefon sebenar
 
 Status setiap ciri: [context/progress-tracker.md](context/progress-tracker.md)

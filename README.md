@@ -12,6 +12,16 @@ Sistem catatan kutipan yuran kelab guru dan staf. Guru membayar melalui QR atau 
 | Database | Google Sheet: tab `Guru`, `Bayaran`, `Tetapan` |
 | Resit dan QR | Folder Google Drive `Yuran Kelab - Resit`, peribadi |
 
+## Pasang sebagai aplikasi
+
+Buka laman guru atau admin, kemudian:
+
+- **Android (Chrome):** menu tiga titik > **Add to Home screen** > **Install**
+- **iPhone (Safari):** **Share** > **Add to Home Screen**
+- **Komputer (Chrome atau Edge):** ikon pasang di bar alamat
+
+Aplikasi memerlukan internet. Guru dan admin ialah dua aplikasi berasingan.
+
 ## Cuba di komputer
 
 Perlu Node.js 20 atau lebih baharu. Tiada `npm install`.

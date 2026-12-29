@@ -34,7 +34,7 @@ Sistem catatan kutipan yuran kelab guru dan staf. Guru membayar melalui QR atau 
 
 ### In Scope
 
-- Semua ciri F-01, F-02 dan F-03
+- Semua ciri F-01, F-02, F-03 dan F-04
 - Yuran tahunan bagi Guru dan AKP yang boleh diubah oleh admin
 
 ### Out of Scope
