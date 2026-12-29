@@ -49,4 +49,5 @@ Guru dan admin boleh memasang laman pada telefon atau komputer dan membukanya da
 
 - AC-1, AC-2 (kelayakan pemasangan) ✅ 2026-12-29: tempatan, Chrome sebenar melaporkan tiada halangan pemasangan bagi kedua-dua laman, dan `tests/laman.test.js`
 - AC-4 ✅ 2026-12-29: lencana berada dalam zon selamat 80%, disemak pada gambar ikon
-- AC-1, AC-2 (pasang dan buka), AC-3, AC-5 dan AC-6 ⬜ belum disemak pada laman sebenar dan telefon
+- AC-1 (pasang dan buka) dan AC-5 ✅ 2026-12-29: pemilik memasang pada telefon dan melaporkan semua berfungsi; jenis telefon tidak dicatat
+- AC-2 (pasang dan buka admin), AC-3 dan AC-6 ⬜ belum disahkan secara khusus

@@ -9,6 +9,9 @@ export const tarikh = s => {
   return `${h} ${BULAN[b - 1]} ${t}`;
 };
 
+// Bahagian yang boleh disimpan pada telefon. Akaun bank dan QR sentiasa diminta semula supaya bayaran tidak masuk ke akaun lama
+export const ringkasMula = ({ kelab, tahun, tahun_mula, guru }) => ({ kelab, tahun, tahun_mula, guru });
+
 // Bina elemen. Teks sentiasa dimasukkan sebagai teks, bukan HTML.
 export function h(tag, sifat = {}, ...anak) {
   const e = document.createElement(tag);

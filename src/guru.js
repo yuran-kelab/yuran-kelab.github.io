@@ -1,28 +1,55 @@
-import { api } from './api.js?v=4';
-import { muatTurunResit } from './resit.js?v=4';
-import { $, KUMPULAN, STATUS, giliran, h, kerja, mesej, muatTurun, rm, sediaFail, tarikh, urlFail } from './util.js?v=4';
+import { api } from './api.js?v=5';
+import { muatTurunResit } from './resit.js?v=5';
+import { $, KUMPULAN, STATUS, giliran, h, kerja, mesej, muatTurun, ringkasMula, rm, sediaFail, tarikh, urlFail } from './util.js?v=5';
 
 const ambilGiliran = giliran();
 let info, kad, idHantar;
 
 async function mula() {
-  $('#pilih').hidden = !!localStorage.getItem('guru'); // papar tajuk segera, senarai menyusul
   $('#cuba').hidden = true;
-  mesej($('#status'), 'Memuatkan senarai nama…');
+  const simpanan = !info && bacaSimpanan();
+  if (simpanan) mulaPapar(simpanan); // kad diminta serentak dengan senarai terkini
+  else if (info) paparAkaun();
+  else {
+    $('#pilih').hidden = !!localStorage.getItem('guru'); // papar tajuk segera, senarai menyusul
+    mesej($('#status'), 'Memuatkan senarai nama…');
+  }
+  let baharu;
   try {
-    info = await api('mula');
+    baharu = await api('mula');
   } catch (e) {
+    if (info) return $('#akaun-bank').replaceChildren(h('p', { class: 'mesej ralat', role: 'alert' }, e.message), h('button', { type: 'button', class: 'kedua', onclick: mula }, 'Cuba lagi'));
     mesej($('#status'), e.message, true);
     $('#cuba').hidden = false;
     return;
   }
-  $('#kelab').textContent = info.kelab;
-  document.title = `Kad yuran ${info.kelab}`;
+  localStorage.setItem('mula', JSON.stringify(ringkasMula(baharu)));
+  const lama = info;
+  if (lama?.tahun !== baharu.tahun || lama.tahun_mula !== baharu.tahun_mula) return mulaPapar(baharu);
+  info = baharu;
+  paparKelab();
+  paparAkaun();
+  if (!$('#pilih').hidden && JSON.stringify(lama.guru) !== JSON.stringify(baharu.guru)) tapisNama();
+}
+
+function bacaSimpanan() {
+  try { return JSON.parse(localStorage.getItem('mula')); } catch { return null; }
+}
+
+function mulaPapar(data) {
+  info = data;
+  paparKelab();
   const tahun = Math.max(info.tahun, info.tahun_mula);
+  $('#tahun').replaceChildren();
   for (let t = info.tahun_mula; t <= info.tahun + 1; t++) $('#tahun').append(h('option', { value: t, selected: t === tahun }, String(t)));
   paparAkaun();
   const ingat = info.guru.find(g => g.id === localStorage.getItem('guru'));
   if (ingat) bukaKad(ingat.id); else paparPilih();
+}
+
+function paparKelab() {
+  $('#kelab').textContent = info.kelab;
+  document.title = `Kad yuran ${info.kelab}`;
 }
 
 function paparPilih() {
@@ -118,6 +145,7 @@ function tandaPilihan() {
 }
 
 function paparAkaun() {
+  if (!('akaun' in info)) return $('#akaun-bank').replaceChildren(h('p', { class: 'nota' }, 'Memuatkan akaun bank…'));
   const salin = h('button', { type: 'button', class: 'kedua', onclick: async () => {
     try {
       await navigator.clipboard.writeText(info.akaun.replace(/[\s-]/g, ''));

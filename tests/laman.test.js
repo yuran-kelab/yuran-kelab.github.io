@@ -1,13 +1,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { giliran } from '../src/util.js';
+import { giliran, ringkasMula } from '../src/util.js';
 
 test('giliran: hanya permintaan terakhir masih sah', () => {
   const ambil = giliran();
   const lama = ambil();
   const baharu = ambil();
   assert.deepEqual([lama(), baharu()], [false, true]);
+});
+
+test('F-01: akaun bank dan QR tidak disimpan pada telefon', () => {
+  const info = { ok: true, kelab: 'K', bank: 'B', akaun: '1', pemilik: 'P', ada_qr: true, tahun: 2026, tahun_mula: 2027, guru: [{ id: 'a', nama: 'A' }] };
+  assert.deepEqual(ringkasMula(info), { kelab: 'K', tahun: 2026, tahun_mula: 2027, guru: info.guru });
 });
 
 // Versi berbeza membuat pelayar mencampurkan fail lama dan baharu daripada cache

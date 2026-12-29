@@ -20,6 +20,7 @@
 
 - **Google Sheet**: tab `Guru`, `Bayaran` dan `Tetapan`
 - **Google Drive**: folder `Yuran Kelab - Resit`, tidak dikongsi
+- **Telefon guru (localStorage)**: ID guru yang dipilih, dan salinan nama kelab, tahun serta senarai nama. Akaun bank, QR dan baki tidak disimpan
 - **Script Properties**: emel admin, hash kata laluan dan garamnya, ID folder
 - **Script Cache**: sesi admin (6 jam), had cubaan dan kod reset
 

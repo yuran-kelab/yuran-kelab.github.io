@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1 (2026-12-29)
+
+- Senarai nama terus muncul selepas kali pertama kerana disimpan pada telefon, dan dikemas kini di belakang tabir
+- Kad guru yang diingati diminta serentak dengan senarai nama, bukan selepasnya
+- Akaun bank, QR dan baki tidak disimpan pada telefon
+
 ## 1.3.0 (2026-12-29)
 
 - Laman guru dan admin boleh dipasang sebagai aplikasi berasingan pada telefon dan komputer
